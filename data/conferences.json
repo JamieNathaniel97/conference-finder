@@ -9,7 +9,7 @@
         "modelling": "Ocean modelling & forecasting",
         "tech": "Ocean tech & observing",
         "biology": "Marine biology & ecology",
-        "aquaculture": "Aquaculture & fisheries",
+        "aquaculture": "Aquaculture",
         "climate": "Climate & biogeochemistry",
         "coastal": "Coastal & estuarine",
         "polar": "Polar oceans",
@@ -22,7 +22,10 @@
         "mammals": "Marine mammals",
         "pollution": "Marine pollution & plastics",
         "renewables": "Offshore & marine renewables",
-        "conservation": "Marine conservation & MPAs"
+        "conservation": "Marine conservation & MPAs",
+        "fisheries": "Fisheries science",
+        "oceanacoustics": "Ocean acoustics",
+        "maritime": "Shipping & maritime"
       }
     },
     {
@@ -34,7 +37,14 @@
         "micro": "Microbiology",
         "molbio": "Molecular & cell biology",
         "consbio": "Conservation biology",
-        "zoology": "Animal biology & physiology"
+        "zoology": "Animal biology & physiology",
+        "botany": "Plant biology",
+        "genomics": "Genomics & bioinformatics",
+        "biochem": "Biochemistry & structural biology",
+        "devbio": "Developmental biology",
+        "immunology": "Immunology",
+        "entomology": "Entomology",
+        "biodiversity": "Biodiversity & taxonomy"
       }
     },
     {
@@ -43,7 +53,14 @@
       "categories": {
         "chem": "General chemistry",
         "geochem": "Geochemistry",
-        "envchem": "Environmental chemistry & toxicology"
+        "envchem": "Environmental chemistry & toxicology",
+        "organic": "Organic chemistry",
+        "inorganic": "Inorganic chemistry",
+        "physchem": "Physical & theoretical chemistry",
+        "analytical": "Analytical chemistry",
+        "materials": "Materials & polymer chemistry",
+        "catalysis": "Catalysis & green chemistry",
+        "medchem": "Medicinal chemistry"
       }
     },
     {
@@ -55,7 +72,12 @@
         "sediment": "Sedimentology & coastal geomorphology",
         "quaternary": "Quaternary & palaeoclimate",
         "hydrology": "Hydrology & water",
-        "hazards": "Natural hazards"
+        "hazards": "Natural hazards",
+        "volcano": "Volcanology",
+        "tectonics": "Tectonics & structural geology",
+        "geomorph": "Geomorphology",
+        "petrology": "Mineralogy & petrology",
+        "gis": "GIS & geospatial science"
       }
     },
     {
@@ -64,7 +86,10 @@
       "categories": {
         "meteo": "Meteorology & weather",
         "climsci": "Climate science",
-        "eo": "Earth observation"
+        "eo": "Earth observation",
+        "airquality": "Air quality & atmospheric chemistry",
+        "cryosphere": "Cryosphere & glaciology",
+        "climimpacts": "Climate impacts & adaptation"
       }
     },
     {
@@ -74,7 +99,14 @@
         "fluids": "Fluid dynamics",
         "physics": "General physics",
         "appmath": "Applied & computational maths",
-        "stats": "Statistics"
+        "stats": "Statistics",
+        "condensed": "Condensed matter",
+        "particle": "Particle & nuclear physics",
+        "optics": "Optics & photonics",
+        "quantum": "Quantum science",
+        "plasma": "Plasma physics",
+        "puremath": "Pure mathematics",
+        "acoustics": "Acoustics"
       }
     },
     {
@@ -82,7 +114,11 @@
       "name": "Space & astronomy",
       "categories": {
         "astronomy": "Astronomy & astrophysics",
-        "spaceeng": "Space science & exploration"
+        "spaceeng": "Space science & exploration",
+        "planetary": "Planetary science",
+        "solarphys": "Solar & space physics",
+        "cosmology": "Cosmology",
+        "astrobio": "Astrobiology"
       }
     },
     {
@@ -91,7 +127,16 @@
       "categories": {
         "oncology": "Oncology & cancer",
         "pubhealth": "Public & global health",
-        "cardiology": "Cardiology"
+        "cardiology": "Cardiology",
+        "neurology": "Neurology",
+        "infectious": "Infectious diseases",
+        "psychiatry": "Psychiatry & mental health",
+        "paediatrics": "Paediatrics",
+        "nursing": "Nursing & allied health",
+        "epidemiology": "Epidemiology",
+        "medtech": "Medical technology & digital health",
+        "surgery": "Surgery",
+        "genmed": "General & internal medicine"
       }
     },
     {
@@ -99,7 +144,13 @@
       "name": "Psychology & neuroscience",
       "categories": {
         "psychology": "Psychology",
-        "neuroscience": "Neuroscience"
+        "neuroscience": "Neuroscience",
+        "cogsci": "Cognitive science",
+        "clinpsych": "Clinical psychology",
+        "socpsych": "Social psychology",
+        "devpsych": "Developmental psychology",
+        "orgpsych": "Work & organisational psychology",
+        "compneuro": "Computational neuroscience"
       }
     },
     {
@@ -108,7 +159,15 @@
       "categories": {
         "sociology": "Sociology",
         "polisci": "Political science & international relations",
-        "geography": "Human & physical geography"
+        "geography": "Human & physical geography",
+        "anthropology": "Anthropology",
+        "demography": "Demography",
+        "media": "Communication & media",
+        "urban": "Urban studies & planning",
+        "devstudies": "Development studies",
+        "criminology": "Criminology",
+        "socialpolicy": "Social policy & social work",
+        "archaeology": "Archaeology"
       }
     },
     {
@@ -118,14 +177,25 @@
         "history": "History",
         "linguistics": "Linguistics",
         "literature": "Languages & literature",
-        "philosophy": "Philosophy"
+        "philosophy": "Philosophy",
+        "classics": "Classics",
+        "arthistory": "Art history",
+        "religion": "Religious studies",
+        "music": "Musicology",
+        "film": "Film & media studies",
+        "dighum": "Digital humanities"
       }
     },
     {
       "id": "edu",
       "name": "Education",
       "categories": {
-        "edresearch": "Education research"
+        "edresearch": "Education research",
+        "highered": "Higher education",
+        "stem": "STEM education",
+        "edtech": "Educational technology",
+        "earlyyears": "Early childhood education",
+        "teachered": "Teacher education"
       }
     },
     {
@@ -133,7 +203,12 @@
       "name": "Law",
       "categories": {
         "intlaw": "International law",
-        "sociolegal": "Law & society"
+        "sociolegal": "Law & society",
+        "envlaw": "Environmental law",
+        "lawsea": "Law of the sea & maritime law",
+        "humanrights": "Human rights",
+        "comlaw": "Commercial & corporate law",
+        "iplaw": "IP & technology law"
       }
     },
     {
@@ -143,7 +218,11 @@
         "envpol": "Environmental & ocean governance",
         "climpol": "Climate policy & negotiations",
         "scipol": "Science policy & communication",
-        "sustain": "Sustainability & SDGs"
+        "sustain": "Sustainability & SDGs",
+        "energypol": "Energy policy & transition",
+        "biodivpol": "Biodiversity policy",
+        "disaster": "Disaster risk reduction",
+        "circular": "Circular economy & waste"
       }
     },
     {
@@ -153,7 +232,16 @@
         "coasteng": "Coastal engineering",
         "offshore": "Offshore & ocean engineering",
         "aerospace": "Aerospace",
-        "robotics": "Robotics"
+        "robotics": "Robotics",
+        "civil": "Civil & structural",
+        "mech": "Mechanical",
+        "elec": "Electrical & electronic",
+        "chemeng": "Chemical & process",
+        "enveng": "Environmental engineering",
+        "energy": "Energy systems & renewables",
+        "biomed": "Biomedical engineering",
+        "naval": "Naval architecture & marine engineering",
+        "materialseng": "Materials engineering"
       }
     },
     {
@@ -161,7 +249,12 @@
       "name": "Agriculture & food",
       "categories": {
         "food": "Food science & technology",
-        "agronomy": "Agronomy & soil science"
+        "agronomy": "Agronomy & soil science",
+        "forestry": "Forestry",
+        "animalsci": "Animal & veterinary science",
+        "foodsec": "Food security & nutrition",
+        "horticulture": "Horticulture & crop science",
+        "agtech": "Agricultural technology"
       }
     },
     {
@@ -173,7 +266,12 @@
         "hpc": "HPC & scientific computing",
         "data": "Data mining & databases",
         "hci": "Human-computer interaction",
-        "security": "Security & privacy"
+        "security": "Security & privacy",
+        "nlp": "Natural language processing",
+        "systems": "Systems & networking",
+        "software": "Software engineering",
+        "theory": "Theory & algorithms",
+        "graphics": "Graphics & visualisation"
       }
     },
     {
@@ -183,7 +281,13 @@
         "academic": "Academic finance",
         "econ": "Economics",
         "fintech": "Fintech & payments",
-        "management": "Management & organisations"
+        "management": "Management & organisations",
+        "marketing": "Marketing",
+        "accounting": "Accounting",
+        "entrepreneur": "Entrepreneurship & innovation",
+        "devecon": "Development economics",
+        "envecon": "Environmental & resource economics",
+        "operations": "Operations & supply chain"
       }
     }
   ],
@@ -238,7 +342,13 @@
         "geochem",
         "quaternary",
         "margeo",
-        "eo"
+        "eo",
+        "volcano",
+        "tectonics",
+        "cryosphere",
+        "airquality",
+        "planetary",
+        "geomorph"
       ],
       "themes": "Europe's largest geoscience meeting. The Ocean Sciences (OS) division has many modelling sessions, including OS4 'Ocean data assimilation' and ITS1.4/OS0.2 'Machine Learning for Ocean Science'.",
       "price": "~€525–765 (EGU26 rates as a guide; 2027 TBA)",
@@ -302,7 +412,13 @@
         "meteo",
         "climsci",
         "margeo",
-        "eo"
+        "eo",
+        "volcano",
+        "tectonics",
+        "cryosphere",
+        "airquality",
+        "planetary",
+        "solarphys"
       ],
       "themes": "Huge Earth and space science meeting (~25k people). Strong Ocean Sciences and Global Environmental Change sections.",
       "price": "TBA (several hundred USD; member discounts)",
@@ -332,7 +448,10 @@
         "hydrology",
         "meteo",
         "climsci",
-        "hazards"
+        "hazards",
+        "volcano",
+        "cryosphere",
+        "tectonics"
       ],
       "themes": "Held every 4 years. Includes the IAPSO (physical ocean science) association programme. Venue: Songdo Convensia.",
       "price": "TBA",
@@ -360,7 +479,8 @@
         "modelling",
         "climate",
         "policy",
-        "ecology"
+        "ecology",
+        "fisheries"
       ],
       "themes": "ICES 125th-anniversary meeting. Fisheries science, ecosystem modelling and advice for management in the North Atlantic.",
       "price": "TBA",
@@ -388,7 +508,8 @@
         "aquaculture",
         "climate",
         "modelling",
-        "ecology"
+        "ecology",
+        "fisheries"
       ],
       "themes": "North Pacific marine science. Theme: \"From Science to Co-Produced Solutions\".",
       "price": "TBA",
@@ -493,7 +614,9 @@
         "modelling",
         "physical",
         "offshore",
-        "renewables"
+        "renewables",
+        "oceanacoustics",
+        "naval"
       ],
       "themes": "Ocean engineering and technology: AUVs, sensors, acoustics, observing systems, offshore energy, with modelling and data tracks. IEEE-indexed proceedings.",
       "price": "TBA",
@@ -520,7 +643,9 @@
         "modelling",
         "physical",
         "polar",
-        "offshore"
+        "offshore",
+        "oceanacoustics",
+        "naval"
       ],
       "themes": "The North American OCEANS meeting: ocean engineering and observing, Arctic technology. IEEE-indexed proceedings.",
       "price": "TBA",
@@ -544,7 +669,8 @@
       "format": "In person",
       "categories": [
         "tech",
-        "offshore"
+        "offshore",
+        "maritime"
       ],
       "themes": "Ocean technology exhibition and training at the National Oceanography Centre (20th anniversary, 350+ exhibitors). Good for kit and industry contacts.",
       "price": "Usually free to attend (registration needed)",
@@ -569,7 +695,9 @@
         "tech",
         "policy",
         "offshore",
-        "remote"
+        "remote",
+        "maritime",
+        "oceanacoustics"
       ],
       "themes": "The big biennial ocean-tech show at ExCeL (8,000+ visitors in 2026): survey, sensors, uncrewed systems, plus conference tracks.",
       "price": "Exhibition usually free with registration",
@@ -685,7 +813,8 @@
         "physical",
         "biology",
         "climate",
-        "ecology"
+        "ecology",
+        "cryosphere"
       ],
       "themes": "\"The Polar Oceans as Global Lynchpins\". Small, invitation-style meeting (~150 people) with lots of discussion time.",
       "price": "TBA (GRC fees include room and board)",
@@ -734,7 +863,8 @@
         "polar",
         "tech",
         "physical",
-        "climsci"
+        "climsci",
+        "cryosphere"
       ],
       "themes": "Southern Ocean Observing System symposium on observing, data and Southern Ocean science.",
       "price": "TBA",
@@ -1389,7 +1519,9 @@
         "geochem",
         "chemocean",
         "geology",
-        "climsci"
+        "climsci",
+        "petrology",
+        "volcano"
       ],
       "themes": "The world's main geochemistry conference (Palais des Congrès). Strong marine geochemistry and GEOTRACES sessions.",
       "organiser": "Geochemical Society / European Association of Geochemistry",
@@ -1415,7 +1547,12 @@
         "sediment",
         "hazards",
         "quaternary",
-        "margeo"
+        "margeo",
+        "tectonics",
+        "volcano",
+        "petrology",
+        "geomorph",
+        "gis"
       ],
       "themes": "North America's biggest geology meeting, covering all geoscience including marine geology and sedimentology.",
       "organiser": "Geological Society of America",
@@ -1439,7 +1576,8 @@
       "categories": [
         "quaternary",
         "geology",
-        "climsci"
+        "climsci",
+        "geomorph"
       ],
       "themes": "Held every 4 years: Quaternary science, palaeoclimate, sea-level change and human-environment history.",
       "organiser": "International Union for Quaternary Research",
@@ -1463,7 +1601,14 @@
       "categories": [
         "chem",
         "envchem",
-        "geochem"
+        "geochem",
+        "organic",
+        "inorganic",
+        "physchem",
+        "analytical",
+        "materials",
+        "catalysis",
+        "medchem"
       ],
       "themes": "American Chemical Society national meeting, very large and covering all of chemistry. Includes environmental and geochemistry divisions.",
       "organiser": "American Chemical Society",
@@ -1487,7 +1632,14 @@
       "categories": [
         "chem",
         "envchem",
-        "geochem"
+        "geochem",
+        "organic",
+        "inorganic",
+        "physchem",
+        "analytical",
+        "materials",
+        "catalysis",
+        "medchem"
       ],
       "themes": "The American Chemical Society's second national meeting of the year.",
       "organiser": "American Chemical Society",
@@ -1512,7 +1664,8 @@
         "envchem",
         "pollution",
         "ecology",
-        "envpol"
+        "envpol",
+        "circular"
       ],
       "themes": "Environmental toxicology and chemistry: contaminants, microplastics, risk assessment and regulation.",
       "organiser": "Society of Environmental Toxicology and Chemistry",
@@ -1559,7 +1712,8 @@
       "region": "North America",
       "categories": [
         "ecology",
-        "consbio"
+        "consbio",
+        "biodiversity"
       ],
       "themes": "The largest ecology meeting, with aquatic and marine ecology sessions.",
       "organiser": "Ecological Society of America",
@@ -1582,7 +1736,8 @@
       "region": "North America",
       "categories": [
         "evolution",
-        "molbio"
+        "molbio",
+        "genomics"
       ],
       "themes": "Molecular evolution, genomics and phylogenetics.",
       "organiser": "Society for Molecular Biology and Evolution",
@@ -1702,7 +1857,9 @@
         "meteo",
         "climsci",
         "eo",
-        "physical"
+        "physical",
+        "airquality",
+        "climimpacts"
       ],
       "themes": "The 107th AMS meeting: weather, climate, ocean-atmosphere interaction, AI for weather prediction.",
       "organiser": "American Meteorological Society",
@@ -1725,7 +1882,8 @@
       "region": "Europe",
       "categories": [
         "meteo",
-        "climsci"
+        "climsci",
+        "climimpacts"
       ],
       "themes": "European meteorology and climate meeting at Jagiellonian University.",
       "organiser": "European Meteorological Society",
@@ -1770,7 +1928,12 @@
       "country": "USA",
       "region": "North America",
       "categories": [
-        "physics"
+        "physics",
+        "condensed",
+        "particle",
+        "optics",
+        "quantum",
+        "plasma"
       ],
       "themes": "Combined APS March and April meetings, the largest physics meeting in the world.",
       "organiser": "American Physical Society",
@@ -1794,7 +1957,8 @@
       "categories": [
         "appmath",
         "hpc",
-        "modelling"
+        "modelling",
+        "theory"
       ],
       "themes": "Numerical methods, HPC and scientific ML. Popular with geophysical and ocean model developers.",
       "organiser": "Society for Industrial and Applied Mathematics",
@@ -1840,7 +2004,8 @@
       "country": "USA",
       "region": "North America",
       "categories": [
-        "stats"
+        "stats",
+        "epidemiology"
       ],
       "themes": "The largest statistics meeting, including environmental statistics sections.",
       "organiser": "American Statistical Association / IMS",
@@ -1865,7 +2030,8 @@
         "envpol",
         "policy",
         "conservation",
-        "sustain"
+        "sustain",
+        "biodivpol"
       ],
       "themes": "High-level ocean action conference where governments and organisations announce ocean commitments. A Global Indigenous Summit is held on 9 May.",
       "organiser": "Government of Canada / Our Ocean Conference",
@@ -1889,7 +2055,9 @@
       "categories": [
         "climpol",
         "envpol",
-        "sustain"
+        "sustain",
+        "energypol",
+        "climimpacts"
       ],
       "themes": "The annual UN climate negotiations. Researchers usually attend as accredited observers or at side events.",
       "organiser": "UNFCCC",
@@ -1936,7 +2104,8 @@
       "categories": [
         "remote",
         "eo",
-        "tech"
+        "tech",
+        "gis"
       ],
       "themes": "The main Earth observation and remote sensing meeting, including ocean and sea-ice remote sensing (Harpa conference centre).",
       "organiser": "IEEE Geoscience and Remote Sensing Society",
@@ -1962,7 +2131,9 @@
         "offshore",
         "renewables",
         "tech",
-        "polar"
+        "polar",
+        "naval",
+        "energy"
       ],
       "themes": "ASME's main offshore engineering conference: structures, hydrodynamics, offshore renewables, polar engineering.",
       "organiser": "ASME",
@@ -1987,7 +2158,8 @@
       "categories": [
         "renewables",
         "offshore",
-        "physical"
+        "physical",
+        "energy"
       ],
       "themes": "The main wave and tidal energy research conference, every two years.",
       "organiser": "EWTEC",
@@ -2012,7 +2184,8 @@
         "sediment",
         "coasteng",
         "coastal",
-        "modelling"
+        "modelling",
+        "geomorph"
       ],
       "themes": "50th-anniversary edition of this every-four-years meeting on coastal sediment transport, morphodynamics and modelling.",
       "organiser": "University of South Florida / ASCE COPRI",
@@ -2107,7 +2280,9 @@
       "region": "Europe",
       "categories": [
         "pubhealth",
-        "envpol"
+        "envpol",
+        "epidemiology",
+        "infectious"
       ],
       "themes": "Global health policy summit bringing together science, politics, industry and civil society.",
       "organiser": "World Health Summit",
@@ -2151,7 +2326,8 @@
       "country": "USA",
       "region": "North America",
       "categories": [
-        "neuroscience"
+        "neuroscience",
+        "compneuro"
       ],
       "themes": "The largest neuroscience meeting in the world (~25,000 people).",
       "organiser": "Society for Neuroscience",
@@ -2173,7 +2349,10 @@
       "country": "USA",
       "region": "North America",
       "categories": [
-        "psychology"
+        "psychology",
+        "clinpsych",
+        "socpsych",
+        "devpsych"
       ],
       "themes": "The main US psychology convention, covering all areas of research and practice.",
       "organiser": "American Psychological Association",
@@ -2196,7 +2375,9 @@
       "region": "North America",
       "categories": [
         "psychology",
-        "neuroscience"
+        "neuroscience",
+        "cogsci",
+        "socpsych"
       ],
       "themes": "Research-focused psychological science convention.",
       "organiser": "Association for Psychological Science",
@@ -2218,7 +2399,9 @@
       "country": "Serbia",
       "region": "Europe",
       "categories": [
-        "psychology"
+        "psychology",
+        "clinpsych",
+        "orgpsych"
       ],
       "themes": "Europe's main psychology congress, every two years.",
       "organiser": "EFPA / Serbian Psychological Society",
@@ -2286,7 +2469,9 @@
       "categories": [
         "geography",
         "envpol",
-        "sustain"
+        "sustain",
+        "gis",
+        "urban"
       ],
       "themes": "The largest geography meeting, covering human, physical and environmental geography and GIS.",
       "organiser": "American Association of Geographers",
@@ -2375,7 +2560,9 @@
       "country": "Austria",
       "region": "Europe",
       "categories": [
-        "management"
+        "management",
+        "entrepreneur",
+        "operations"
       ],
       "themes": "The largest management research meeting. 87th edition, its first in Europe for years (Austria Center Vienna).",
       "organiser": "Academy of Management",
@@ -2397,7 +2584,11 @@
       "country": "Canada",
       "region": "North America",
       "categories": [
-        "edresearch"
+        "edresearch",
+        "highered",
+        "stem",
+        "edtech",
+        "teachered"
       ],
       "themes": "The largest education research meeting.",
       "organiser": "American Educational Research Association",
@@ -2420,7 +2611,10 @@
       "region": "North America",
       "categories": [
         "intlaw",
-        "envpol"
+        "envpol",
+        "lawsea",
+        "humanrights",
+        "envlaw"
       ],
       "themes": "121st meeting: 'International Law for the United States and the World'. Includes law of the sea and environmental law panels.",
       "organiser": "American Society of International Law",
@@ -2443,7 +2637,8 @@
       "country": "China",
       "region": "Asia",
       "categories": [
-        "sociolegal"
+        "sociolegal",
+        "humanrights"
       ],
       "themes": "The 8th Global Meeting on law and society, at the University of Hong Kong.",
       "organiser": "Law and Society Association",
@@ -2465,7 +2660,10 @@
       "country": "USA",
       "region": "North America",
       "categories": [
-        "astronomy"
+        "astronomy",
+        "planetary",
+        "solarphys",
+        "cosmology"
       ],
       "themes": "The main US astronomy meeting, held jointly with the Historical Astronomy Division.",
       "organiser": "American Astronomical Society",
@@ -2487,7 +2685,10 @@
       "country": "Austria",
       "region": "Europe",
       "categories": [
-        "astronomy"
+        "astronomy",
+        "cosmology",
+        "solarphys",
+        "planetary"
       ],
       "themes": "Europe's largest astronomy meeting (Austria Center Vienna).",
       "organiser": "European Astronomical Society",
@@ -2511,7 +2712,8 @@
       "categories": [
         "spaceeng",
         "eo",
-        "aerospace"
+        "aerospace",
+        "planetary"
       ],
       "themes": "The world's main space congress: space science, exploration, Earth observation and the space industry.",
       "organiser": "International Astronautical Federation",
@@ -2582,7 +2784,8 @@
       "region": "North America",
       "categories": [
         "food",
-        "aquaculture"
+        "aquaculture",
+        "foodsec"
       ],
       "themes": "The Institute of Food Technologists' annual science meeting and the largest food innovation expo.",
       "organiser": "Institute of Food Technologists",
@@ -2660,7 +2863,9 @@
       "country": "Hungary",
       "region": "Europe",
       "categories": [
-        "edresearch"
+        "edresearch",
+        "highered",
+        "teachered"
       ],
       "themes": "Annual EERA conference on educational research. Theme: Learning Communities and Shared Futures in Education.",
       "deadline": "2027-01-31",
@@ -2704,7 +2909,10 @@
       "categories": [
         "astronomy",
         "spaceeng",
-        "geophys"
+        "geophys",
+        "planetary",
+        "solarphys",
+        "astrobio"
       ],
       "themes": "Biennial Committee on Space Research assembly covering space and planetary science, Earth observation and life sciences in space.",
       "organiser": "COSPAR",
@@ -2725,7 +2933,8 @@
       "region": "North America",
       "categories": [
         "agronomy",
-        "food"
+        "food",
+        "horticulture"
       ],
       "themes": "Joint annual meeting of the agronomy, crop science and soil science societies: cropping systems, soils, climate and sustainable agriculture.",
       "organiser": "American Society of Agronomy / CSSA / SSSA",
@@ -2765,7 +2974,8 @@
       "country": "USA",
       "region": "North America",
       "categories": [
-        "polisci"
+        "polisci",
+        "devstudies"
       ],
       "themes": "International Studies Association convention: international relations, security, political economy and global politics.",
       "organiser": "International Studies Association",
