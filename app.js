@@ -163,8 +163,18 @@ function card(c) {
     el.querySelector(".facts").append(dt, dd);
   }
 
-  el.querySelector(".tags").innerHTML = c.categories
-    .map(k => `<span class="tag">${DATA.categories[k] || k}</span>`).join("");
+  // Show the first few topic tags; big multi-discipline meetings can have 15+.
+  const tagBox = el.querySelector(".tags");
+  const tagHtml = k => `<span class="tag">${DATA.categories[k] || k}</span>`;
+  const MAX_TAGS = 5;
+  tagBox.innerHTML = c.categories.slice(0, MAX_TAGS).map(tagHtml).join("");
+  if (c.categories.length > MAX_TAGS) {
+    const more = document.createElement("button");
+    more.className = "tag more";
+    more.textContent = `+${c.categories.length - MAX_TAGS} more`;
+    more.onclick = () => { tagBox.innerHTML = c.categories.map(tagHtml).join(""); };
+    tagBox.appendChild(more);
+  }
 
   // personal tracking
   const st = el.querySelector(".status");

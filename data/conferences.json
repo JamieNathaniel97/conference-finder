@@ -13,7 +13,86 @@
         "climate": "Climate & biogeochemistry",
         "coastal": "Coastal & estuarine",
         "polar": "Polar oceans",
-        "policy": "Policy & blue economy"
+        "policy": "Policy & blue economy",
+        "chemocean": "Chemical oceanography",
+        "margeo": "Marine geology & geophysics",
+        "remote": "Ocean remote sensing",
+        "deepsea": "Deep sea",
+        "reefs": "Coral reefs",
+        "mammals": "Marine mammals",
+        "pollution": "Marine pollution & plastics",
+        "renewables": "Offshore & marine renewables",
+        "conservation": "Marine conservation & MPAs"
+      }
+    },
+    {
+      "id": "bio",
+      "name": "Biology & life sciences",
+      "categories": {
+        "ecology": "Ecology",
+        "evolution": "Evolution & genetics",
+        "micro": "Microbiology",
+        "molbio": "Molecular & cell biology",
+        "consbio": "Conservation biology",
+        "zoology": "Animal biology & physiology"
+      }
+    },
+    {
+      "id": "chem",
+      "name": "Chemistry",
+      "categories": {
+        "chem": "General chemistry",
+        "geochem": "Geochemistry",
+        "envchem": "Environmental chemistry & toxicology"
+      }
+    },
+    {
+      "id": "earth",
+      "name": "Earth sciences & geology",
+      "categories": {
+        "geology": "Geology",
+        "geophys": "Geophysics & seismology",
+        "sediment": "Sedimentology & coastal geomorphology",
+        "quaternary": "Quaternary & palaeoclimate",
+        "hydrology": "Hydrology & water",
+        "hazards": "Natural hazards"
+      }
+    },
+    {
+      "id": "atmos",
+      "name": "Atmosphere & climate",
+      "categories": {
+        "meteo": "Meteorology & weather",
+        "climsci": "Climate science",
+        "eo": "Earth observation"
+      }
+    },
+    {
+      "id": "phys",
+      "name": "Physics & mathematics",
+      "categories": {
+        "fluids": "Fluid dynamics",
+        "physics": "General physics",
+        "appmath": "Applied & computational maths",
+        "stats": "Statistics"
+      }
+    },
+    {
+      "id": "policy",
+      "name": "Environment & policy",
+      "categories": {
+        "envpol": "Environmental & ocean governance",
+        "climpol": "Climate policy & negotiations",
+        "scipol": "Science policy & communication",
+        "sustain": "Sustainability & SDGs"
+      }
+    },
+    {
+      "id": "eng",
+      "name": "Engineering",
+      "categories": {
+        "coasteng": "Coastal engineering",
+        "offshore": "Offshore & ocean engineering"
       }
     },
     {
@@ -79,7 +158,17 @@
         "climate",
         "polar",
         "coastal",
-        "tech"
+        "tech",
+        "geology",
+        "geophys",
+        "hydrology",
+        "hazards",
+        "meteo",
+        "climsci",
+        "geochem",
+        "quaternary",
+        "margeo",
+        "eo"
       ],
       "themes": "Europe's largest geoscience meeting. The Ocean Sciences (OS) division has many modelling sessions, including OS4 'Ocean data assimilation' and ITS1.4/OS0.2 'Machine Learning for Ocean Science'.",
       "price": "~€525–765 (EGU26 rates as a guide; 2027 TBA)",
@@ -107,7 +196,8 @@
         "climate",
         "tech",
         "coastal",
-        "polar"
+        "polar",
+        "chemocean"
       ],
       "themes": "The biennial all-disciplines ocean science meeting (AGU, ASLO and TOS). Arguably the key meeting for ocean modellers.",
       "price": "TBA (several hundred USD; AGU/ASLO member discounts)",
@@ -134,7 +224,15 @@
         "climate",
         "polar",
         "tech",
-        "coastal"
+        "coastal",
+        "geology",
+        "geophys",
+        "hydrology",
+        "hazards",
+        "meteo",
+        "climsci",
+        "margeo",
+        "eo"
       ],
       "themes": "Huge Earth and space science meeting (~25k people). Strong Ocean Sciences and Global Environmental Change sections.",
       "price": "TBA (several hundred USD; member discounts)",
@@ -159,7 +257,12 @@
         "physical",
         "modelling",
         "climate",
-        "polar"
+        "polar",
+        "geophys",
+        "hydrology",
+        "meteo",
+        "climsci",
+        "hazards"
       ],
       "themes": "Held every 4 years. Includes the IAPSO (physical ocean science) association programme. Venue: Songdo Convensia.",
       "price": "TBA",
@@ -186,7 +289,8 @@
         "biology",
         "modelling",
         "climate",
-        "policy"
+        "policy",
+        "ecology"
       ],
       "themes": "ICES 125th-anniversary meeting. Fisheries science, ecosystem modelling and advice for management in the North Atlantic.",
       "price": "TBA",
@@ -213,7 +317,8 @@
         "physical",
         "aquaculture",
         "climate",
-        "modelling"
+        "modelling",
+        "ecology"
       ],
       "themes": "North Pacific marine science. Theme: \"From Science to Co-Produced Solutions\".",
       "price": "TBA",
@@ -237,7 +342,10 @@
       "categories": [
         "biology",
         "climate",
-        "coastal"
+        "coastal",
+        "ecology",
+        "micro",
+        "chemocean"
       ],
       "themes": "Limnology and oceanography with a biology/biogeochemistry lean. Theme: \"Waterscapes Under Pressure: Drivers and Opportunities\".",
       "price": "TBA",
@@ -261,7 +369,9 @@
       "categories": [
         "policy",
         "climate",
-        "tech"
+        "tech",
+        "envpol",
+        "sustain"
       ],
       "themes": "Takes stock of the UN Ocean Decade as it enters its final years. Science-policy, partnerships and Decade Actions.",
       "price": "TBA (travel support offered to some participants)",
@@ -286,7 +396,8 @@
         "biology",
         "physical",
         "climate",
-        "policy"
+        "policy",
+        "envpol"
       ],
       "themes": "Western Pacific marine science, run together with the 3rd UN Ocean Decade Regional Conference.",
       "price": "TBA",
@@ -310,7 +421,9 @@
       "categories": [
         "tech",
         "modelling",
-        "physical"
+        "physical",
+        "offshore",
+        "renewables"
       ],
       "themes": "Ocean engineering and technology: AUVs, sensors, acoustics, observing systems, offshore energy, with modelling and data tracks. IEEE-indexed proceedings.",
       "price": "TBA",
@@ -336,7 +449,8 @@
         "tech",
         "modelling",
         "physical",
-        "polar"
+        "polar",
+        "offshore"
       ],
       "themes": "The North American OCEANS meeting: ocean engineering and observing, Arctic technology. IEEE-indexed proceedings.",
       "price": "TBA",
@@ -359,7 +473,8 @@
       "region": "Europe",
       "format": "In person",
       "categories": [
-        "tech"
+        "tech",
+        "offshore"
       ],
       "themes": "Ocean technology exhibition and training at the National Oceanography Centre (20th anniversary, 350+ exhibitors). Good for kit and industry contacts.",
       "price": "Usually free to attend (registration needed)",
@@ -382,7 +497,9 @@
       "format": "In person",
       "categories": [
         "tech",
-        "policy"
+        "policy",
+        "offshore",
+        "remote"
       ],
       "themes": "The big biennial ocean-tech show at ExCeL (8,000+ visitors in 2026): survey, sensors, uncrewed systems, plus conference tracks.",
       "price": "Exhibition usually free with registration",
@@ -497,7 +614,8 @@
         "polar",
         "physical",
         "biology",
-        "climate"
+        "climate",
+        "ecology"
       ],
       "themes": "\"The Polar Oceans as Global Lynchpins\". Small, invitation-style meeting (~150 people) with lots of discussion time.",
       "price": "TBA (GRC fees include room and board)",
@@ -545,7 +663,8 @@
       "categories": [
         "polar",
         "tech",
-        "physical"
+        "physical",
+        "climsci"
       ],
       "themes": "Southern Ocean Observing System symposium on observing, data and Southern Ocean science.",
       "price": "TBA",
@@ -569,7 +688,9 @@
       "categories": [
         "tech",
         "biology",
-        "climate"
+        "climate",
+        "remote",
+        "eo"
       ],
       "themes": "Satellite ocean colour: remote sensing, phytoplankton and algorithms.",
       "price": "TBA",
@@ -593,7 +714,9 @@
       "categories": [
         "biology",
         "aquaculture",
-        "coastal"
+        "coastal",
+        "micro",
+        "ecology"
       ],
       "themes": "Harmful algal blooms: ecology, toxins, monitoring and impacts on aquaculture.",
       "price": "TBA",
@@ -616,7 +739,8 @@
       "format": "In person",
       "categories": [
         "coastal",
-        "policy"
+        "policy",
+        "envpol"
       ],
       "themes": "18th EUCC coastal conference: coastal management, governance and marine social science.",
       "price": "TBA",
@@ -639,7 +763,9 @@
       "format": "In person",
       "categories": [
         "climate",
-        "policy"
+        "policy",
+        "chemocean",
+        "climpol"
       ],
       "themes": "One-day summit where Horizon Europe projects present results on ocean carbon observing and modelling.",
       "price": "TBA (likely free)",
@@ -688,7 +814,8 @@
       "categories": [
         "coastal",
         "physical",
-        "modelling"
+        "modelling",
+        "fluids"
       ],
       "themes": "Small, high-quality meeting on shelf and estuarine physics, coastal circulation and modelling. Lots of discussion time, unpublished work encouraged.",
       "price": "TBA (GRC fees include room and board)",
@@ -712,7 +839,8 @@
       "categories": [
         "coastal",
         "policy",
-        "climate"
+        "climate",
+        "envpol"
       ],
       "themes": "Coastal, marine, estuarine and Great Lakes research and management, including coastal resilience.",
       "price": "TBA (early-bird until 31 Mar 2027)",
@@ -735,7 +863,8 @@
       "format": "In person",
       "categories": [
         "modelling",
-        "tech"
+        "tech",
+        "appmath"
       ],
       "themes": "Computational mechanics meeting on digital twins. Has an ocean/atmosphere minisymposium (MS043) on reduced-order models, physics-informed ML and data assimilation.",
       "price": "TBA",
@@ -758,7 +887,8 @@
       "region": "TBA",
       "format": "In person",
       "categories": [
-        "modelling"
+        "modelling",
+        "appmath"
       ],
       "themes": "Ocean model developers' community (NEMO, MOM6, ROMS, CROCO and others): numerical methods for global, regional and coastal models. Held every two years; the 4th was at ICTP Trieste in Sept 2026.",
       "price": "TBA",
@@ -783,7 +913,9 @@
       "categories": [
         "coastal",
         "physical",
-        "modelling"
+        "modelling",
+        "fluids",
+        "sediment"
       ],
       "themes": "A well-regarded biennial meeting capped at ~150 people, on estuarine and coastal physics. The 22nd was in Portland, Maine in 2026.",
       "price": "TBA",
@@ -807,7 +939,8 @@
       "format": "In person",
       "categories": [
         "physical",
-        "modelling"
+        "modelling",
+        "fluids"
       ],
       "themes": "Biennial GRC on turbulence, internal waves and mixing, and how to represent them in models. 2026 was at Mount Holyoke College.",
       "price": "TBA (GRC fees include room and board)",
@@ -832,7 +965,8 @@
       "categories": [
         "modelling",
         "tech",
-        "policy"
+        "policy",
+        "eo"
       ],
       "themes": "The main meeting for operational ocean forecasting and prediction systems (formerly GODAE OceanView). Held every few years.",
       "price": "TBA",
@@ -1166,6 +1300,704 @@
       "organiser": "Money20/20 (Ascential)",
       "url": "https://europe.money2020.com/attend",
       "tier": "niche"
+    },
+    {
+      "format": "In person",
+      "deadline": "2027-02-25",
+      "deadlineNote": "Abstracts due 25 Feb 2027",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "goldschmidt27",
+      "name": "Goldschmidt 2027",
+      "start": "2027-07-11",
+      "end": "2027-07-16",
+      "city": "Paris",
+      "country": "France",
+      "region": "Europe",
+      "categories": [
+        "geochem",
+        "chemocean",
+        "geology",
+        "climsci"
+      ],
+      "themes": "The world's main geochemistry conference (Palais des Congrès). Strong marine geochemistry and GEOTRACES sessions.",
+      "organiser": "Geochemical Society / European Association of Geochemistry",
+      "url": "https://www.geotraces.org/goldschmidt-2027-call-for-geotraces-session-proposals/",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Abstracts usually close in July",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "gsa27",
+      "name": "GSA Connects 2027 (Geological Society of America)",
+      "start": "2027-10-17",
+      "end": "2027-10-20",
+      "city": "Montréal",
+      "country": "Canada",
+      "region": "North America",
+      "categories": [
+        "geology",
+        "sediment",
+        "hazards",
+        "quaternary",
+        "margeo"
+      ],
+      "themes": "North America's biggest geology meeting, covering all geoscience including marine geology and sedimentology.",
+      "organiser": "Geological Society of America",
+      "url": "https://connects.geosociety.org/future-meetings",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Abstracts closed (April 2026)",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "inqua27",
+      "name": "XXII INQUA Congress 2027",
+      "start": "2027-01-28",
+      "end": "2027-02-03",
+      "city": "Lucknow",
+      "country": "India",
+      "region": "Asia",
+      "categories": [
+        "quaternary",
+        "geology",
+        "climsci"
+      ],
+      "themes": "Held every 4 years: Quaternary science, palaeoclimate, sea-level change and human-environment history.",
+      "organiser": "International Union for Quaternary Research",
+      "url": "https://www.inqua.org/our-organisation/inqua-congress",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Abstracts closed (September 2026)",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "acsspring27",
+      "name": "ACS Spring 2027",
+      "start": "2027-03-21",
+      "end": "2027-03-25",
+      "city": "New Orleans",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "chem",
+        "envchem",
+        "geochem"
+      ],
+      "themes": "American Chemical Society national meeting, very large and covering all of chemistry. Includes environmental and geochemistry divisions.",
+      "organiser": "American Chemical Society",
+      "url": "https://www.acs.org/events/spring/attend.html",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Abstracts usually close in March",
+      "price": "TBA",
+      "society": true,
+      "status": "provisional",
+      "id": "acsfall27",
+      "name": "ACS Fall 2027",
+      "start": "2027-08-22",
+      "end": "2027-08-26",
+      "city": "San Diego",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "chem",
+        "envchem",
+        "geochem"
+      ],
+      "themes": "The American Chemical Society's second national meeting of the year.",
+      "organiser": "American Chemical Society",
+      "url": "https://www.acs.org/events/acs-meetings/future-meetings.html",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Abstracts usually close in November",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "setaceu27",
+      "name": "SETAC Europe 37th Annual Meeting",
+      "start": "2027-04-25",
+      "end": "2027-04-29",
+      "city": "Geneva",
+      "country": "Switzerland",
+      "region": "Europe",
+      "categories": [
+        "envchem",
+        "pollution",
+        "ecology",
+        "envpol"
+      ],
+      "themes": "Environmental toxicology and chemistry: contaminants, microplastics, risk assessment and regulation.",
+      "organiser": "Society of Environmental Toxicology and Chemistry",
+      "url": "https://www.setac.org/discover-events/global-meetings/setac-europe-37th-annual-meeting.html",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Abstracts usually close in May",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "setacna27",
+      "name": "SETAC North America 48th Annual Meeting",
+      "start": "2027-10-31",
+      "end": "2027-11-04",
+      "city": "Long Beach, California",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "envchem",
+        "pollution",
+        "ecology"
+      ],
+      "themes": "North American environmental toxicology and chemistry meeting.",
+      "organiser": "Society of Environmental Toxicology and Chemistry",
+      "url": "https://www.setac.org/discover-events/ems-event-calendar/setac-north-america-48th-annual-meeting.html",
+      "tier": "solid"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Abstracts usually close in February",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "esa27",
+      "name": "ESA 2027 Annual Meeting (Ecological Society of America)",
+      "start": "2027-07-25",
+      "end": "2027-07-30",
+      "city": "Toronto",
+      "country": "Canada",
+      "region": "North America",
+      "categories": [
+        "ecology",
+        "consbio"
+      ],
+      "themes": "The largest ecology meeting, with aquatic and marine ecology sessions.",
+      "organiser": "Ecological Society of America",
+      "url": "https://esa.org/toronto2027/",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Abstracts usually close in early spring",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "smbe27",
+      "name": "SMBE 2027 (Society for Molecular Biology & Evolution)",
+      "start": "2027-06-20",
+      "end": "2027-06-24",
+      "city": "Québec City",
+      "country": "Canada",
+      "region": "North America",
+      "categories": [
+        "evolution",
+        "molbio"
+      ],
+      "themes": "Molecular evolution, genomics and phylogenetics.",
+      "organiser": "Society for Molecular Biology and Evolution",
+      "url": "https://smbe2027.org/",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "TBA",
+      "price": "TBA",
+      "society": true,
+      "status": "provisional",
+      "id": "evolution27",
+      "name": "Evolution 2027",
+      "start": "2027-06-25",
+      "end": "2027-06-29",
+      "city": "San Juan",
+      "country": "Puerto Rico",
+      "region": "North America",
+      "categories": [
+        "evolution",
+        "ecology"
+      ],
+      "themes": "Joint meeting of the main North American evolution societies (SSE, ASN, SSB).",
+      "organiser": "Society for the Study of Evolution / ASN / SSB",
+      "url": "https://www.evolutionsociety.org/",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "TBA",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "csee27",
+      "name": "CSEE 2027 (Canadian Society for Ecology and Evolution)",
+      "start": "2027-05-17",
+      "end": "2027-05-20",
+      "city": "Halifax",
+      "country": "Canada",
+      "region": "North America",
+      "categories": [
+        "ecology",
+        "evolution"
+      ],
+      "themes": "Canada's national ecology and evolution meeting.",
+      "organiser": "Canadian Society for Ecology and Evolution",
+      "url": "https://csee-scee.ca/event/2027-annual-conference-of-the-canadian-society-for-ecology-and-evolution/",
+      "tier": "solid"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "TBA",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "smm28",
+      "name": "SMM 2028: Biennial Conference on the Biology of Marine Mammals",
+      "start": "2028-12-11",
+      "end": "2028-12-15",
+      "city": "Portland, Oregon",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "mammals",
+        "biology",
+        "conservation",
+        "zoology"
+      ],
+      "themes": "The main marine mammal science meeting (27th biennial). There is no 2027 edition.",
+      "organiser": "Society for Marine Mammalogy",
+      "url": "https://marinemammalscience.org/",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "TBA",
+      "price": "TBA",
+      "society": true,
+      "status": "expected",
+      "id": "isme21",
+      "name": "ISME21 (International Symposium on Microbial Ecology)",
+      "start": "2028-08-01",
+      "end": "2028-08-31",
+      "approx": "Expected August 2028",
+      "city": "Vancouver",
+      "country": "Canada",
+      "region": "North America",
+      "categories": [
+        "micro",
+        "ecology"
+      ],
+      "themes": "The main microbial ecology meeting, held every two years, with lots of marine microbiology.",
+      "organiser": "International Society for Microbial Ecology",
+      "url": "https://isme-microbes.org/public/about-isme/",
+      "tier": "flagship"
+    },
+    {
+      "format": "Hybrid",
+      "deadline": null,
+      "deadlineNote": "Abstracts closed (August 2026)",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "ams27",
+      "name": "AMS 2027 Annual Meeting (American Meteorological Society)",
+      "start": "2027-01-10",
+      "end": "2027-01-14",
+      "city": "Denver",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "meteo",
+        "climsci",
+        "eo",
+        "physical"
+      ],
+      "themes": "The 107th AMS meeting: weather, climate, ocean-atmosphere interaction, AI for weather prediction.",
+      "organiser": "American Meteorological Society",
+      "url": "https://annual.ametsoc.org/2027/",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Abstracts usually close in April",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "ems27",
+      "name": "EMS Annual Meeting 2027 (European Meteorological Society)",
+      "start": "2027-09-05",
+      "end": "2027-09-10",
+      "city": "Kraków",
+      "country": "Poland",
+      "region": "Europe",
+      "categories": [
+        "meteo",
+        "climsci"
+      ],
+      "themes": "European meteorology and climate meeting at Jagiellonian University.",
+      "organiser": "European Meteorological Society",
+      "url": "https://www.emetsoc.org/events/ems-annual-meetings/",
+      "tier": "solid"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Abstracts usually close in late July",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "apsdfd27",
+      "name": "APS Division of Fluid Dynamics 2027",
+      "start": "2027-11-21",
+      "end": "2027-11-23",
+      "city": "Boston",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "fluids",
+        "physical"
+      ],
+      "themes": "The main fluid dynamics meeting: turbulence, geophysical and environmental flows, stratified and rotating fluids.",
+      "organiser": "American Physical Society",
+      "url": "https://www.aps.org/events/2027/dfd-2027",
+      "tier": "flagship"
+    },
+    {
+      "format": "Hybrid",
+      "deadline": null,
+      "deadlineNote": "Abstracts usually close in October",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "apssummit27",
+      "name": "APS Global Physics Summit 2027",
+      "start": "2027-04-11",
+      "end": "2027-04-16",
+      "city": "Atlanta",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "physics"
+      ],
+      "themes": "Combined APS March and April meetings, the largest physics meeting in the world.",
+      "organiser": "American Physical Society",
+      "url": "https://www.aps.org/events/2027/summit",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Minisymposium proposals closed (August 2026)",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "siamcse27",
+      "name": "SIAM CSE27 (Computational Science and Engineering)",
+      "start": "2027-02-22",
+      "end": "2027-02-26",
+      "city": "Pittsburgh",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "appmath",
+        "hpc",
+        "modelling"
+      ],
+      "themes": "Numerical methods, HPC and scientific ML. Popular with geophysical and ocean model developers.",
+      "organiser": "Society for Industrial and Applied Mathematics",
+      "url": "https://www.siam.org/conferences-events/siam-conferences/cse27/",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "TBA",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "iciam27",
+      "name": "ICIAM 2027 (International Congress on Industrial and Applied Mathematics)",
+      "start": "2027-07-12",
+      "end": "2027-07-16",
+      "city": "The Hague",
+      "country": "Netherlands",
+      "region": "Europe",
+      "categories": [
+        "appmath",
+        "stats",
+        "modelling"
+      ],
+      "themes": "Held every 4 years, the biggest applied maths congress. Includes geophysical fluid and climate modelling minisymposia.",
+      "organiser": "ICIAM",
+      "url": "https://iciam2027.org/",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Abstracts usually close in early February",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "jsm27",
+      "name": "JSM 2027 (Joint Statistical Meetings)",
+      "start": "2027-08-08",
+      "end": "2027-08-12",
+      "city": "Chicago",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "stats"
+      ],
+      "themes": "The largest statistics meeting, including environmental statistics sections.",
+      "organiser": "American Statistical Association / IMS",
+      "url": "https://ww2.amstat.org/meetings/jsm/2027/",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Not an abstract meeting",
+      "price": "Invitation-based",
+      "society": true,
+      "status": "confirmed",
+      "id": "ooc27",
+      "name": "12th Our Ocean Conference",
+      "start": "2027-05-10",
+      "end": "2027-05-11",
+      "city": "Halifax",
+      "country": "Canada",
+      "region": "North America",
+      "categories": [
+        "envpol",
+        "policy",
+        "conservation",
+        "sustain"
+      ],
+      "themes": "High-level ocean action conference where governments and organisations announce ocean commitments. A Global Indigenous Summit is held on 9 May.",
+      "organiser": "Government of Canada / Our Ocean Conference",
+      "url": "https://sdg.iisd.org/events/12th-our-ocean-conference/",
+      "tier": "solid"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Observer accreditation through registered organisations",
+      "price": "Accreditation via observer organisations",
+      "society": true,
+      "status": "provisional",
+      "id": "cop32",
+      "name": "COP32: UN Climate Change Conference 2027",
+      "start": "2027-11-08",
+      "end": "2027-11-19",
+      "city": "Addis Ababa",
+      "country": "Ethiopia",
+      "region": "Africa",
+      "categories": [
+        "climpol",
+        "envpol",
+        "sustain"
+      ],
+      "themes": "The annual UN climate negotiations. Researchers usually attend as accredited observers or at side events.",
+      "organiser": "UNFCCC",
+      "url": "https://en.wikipedia.org/wiki/2027_United_Nations_Climate_Change_Conference",
+      "tier": "solid"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "TBA",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "aaas27",
+      "name": "AAAS 2027 Annual Meeting",
+      "start": "2027-02-18",
+      "end": "2027-02-20",
+      "city": "Chicago",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "scipol",
+        "sustain"
+      ],
+      "themes": "Broad science meeting with a focus on science policy, communication and public engagement.",
+      "organiser": "American Association for the Advancement of Science",
+      "url": "https://www.aaas.org/events/2027-annual-meeting",
+      "tier": "solid"
+    },
+    {
+      "format": "In person",
+      "deadline": "2027-01-11",
+      "deadlineNote": "Abstracts due 11 Jan 2027",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "igarss27",
+      "name": "IGARSS 2027 (IEEE Geoscience and Remote Sensing Symposium)",
+      "start": "2027-07-11",
+      "end": "2027-07-16",
+      "city": "Reykjavík",
+      "country": "Iceland",
+      "region": "Europe",
+      "categories": [
+        "remote",
+        "eo",
+        "tech"
+      ],
+      "themes": "The main Earth observation and remote sensing meeting, including ocean and sea-ice remote sensing (Harpa conference centre).",
+      "organiser": "IEEE Geoscience and Remote Sensing Society",
+      "url": "https://www.grss-ieee.org/event/2027-ieee-international-geoscience-and-remote-sensing-symposium/",
+      "tier": "flagship",
+      "indexed": true
+    },
+    {
+      "format": "In person",
+      "deadline": "2027-03-22",
+      "deadlineNote": "Final papers due 22 Mar 2027",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "omae27",
+      "name": "OMAE 2027 (Ocean, Offshore and Arctic Engineering)",
+      "start": "2027-06-13",
+      "end": "2027-06-17",
+      "city": "The Hague",
+      "country": "Netherlands",
+      "region": "Europe",
+      "categories": [
+        "offshore",
+        "renewables",
+        "tech",
+        "polar"
+      ],
+      "themes": "ASME's main offshore engineering conference: structures, hydrodynamics, offshore renewables, polar engineering.",
+      "organiser": "ASME",
+      "url": "https://event.asme.org/OMAE",
+      "tier": "flagship",
+      "indexed": true
+    },
+    {
+      "format": "In person",
+      "deadline": "2027-01-31",
+      "deadlineNote": "Abstracts due 31 Jan 2027",
+      "price": "TBA",
+      "society": false,
+      "status": "confirmed",
+      "id": "ewtec27",
+      "name": "EWTEC 2027 (European Wave and Tidal Energy Conference)",
+      "start": "2027-09-05",
+      "end": "2027-09-09",
+      "city": "Athens",
+      "country": "Greece",
+      "region": "Europe",
+      "categories": [
+        "renewables",
+        "offshore",
+        "physical"
+      ],
+      "themes": "The main wave and tidal energy research conference, every two years.",
+      "organiser": "EWTEC",
+      "url": "https://ewtec.org/",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Abstracts closed (July 2026)",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "cs27",
+      "name": "Coastal Sediments 2027",
+      "start": "2027-05-04",
+      "end": "2027-05-08",
+      "city": "Charleston, South Carolina",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "sediment",
+        "coasteng",
+        "coastal",
+        "modelling"
+      ],
+      "themes": "50th-anniversary edition of this every-four-years meeting on coastal sediment transport, morphodynamics and modelling.",
+      "organiser": "University of South Florida / ASCE COPRI",
+      "url": "https://www.usf.edu/arts-sciences/departments/geosciences/research/coastal-sediments/index.aspx",
+      "tier": "flagship"
+    },
+    {
+      "id": "dsbs28",
+      "name": "18th Deep-Sea Biology Symposium",
+      "start": "2028-04-23",
+      "end": "2028-04-28",
+      "city": "Bergen",
+      "country": "Norway",
+      "region": "Europe",
+      "format": "In person",
+      "categories": [
+        "deepsea",
+        "biology",
+        "ecology"
+      ],
+      "themes": "The main deep-sea biology meeting, every three years (~400 people). Runs alongside Bergen's One Ocean Week.",
+      "price": "TBA",
+      "deadline": null,
+      "deadlineNote": "TBA",
+      "organiser": "Deep-Sea Biology Society / University of Bergen",
+      "url": "https://www.uib.no/en/deepsea/175559/deep-sea-biology-symposium-comes-bergen-april-2028",
+      "tier": "flagship",
+      "society": true,
+      "status": "confirmed"
+    },
+    {
+      "id": "icrs30",
+      "name": "17th International Coral Reef Symposium",
+      "start": "2030-07-01",
+      "end": "2030-07-31",
+      "approx": "Expected July 2030",
+      "city": "Rio de Janeiro",
+      "country": "Brazil",
+      "region": "South America",
+      "format": "In person",
+      "categories": [
+        "reefs",
+        "biology",
+        "conservation",
+        "ecology"
+      ],
+      "themes": "The main coral reef science meeting, every four years (2,100+ people in Auckland 2026).",
+      "price": "TBA",
+      "deadline": null,
+      "deadlineNote": "Not yet announced",
+      "organiser": "International Coral Reef Society",
+      "url": "https://coralreefs.org/",
+      "tier": "flagship",
+      "society": true,
+      "status": "expected"
     },
     {
       "id": "omics-ocean27",

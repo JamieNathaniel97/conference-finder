@@ -84,6 +84,7 @@ select, input[type=month] { font: inherit; padding: 6px 8px; border-radius: 6px;
 .facts dd.soon { color: var(--avoid); font-weight: 600; }
 .tags { display: flex; flex-wrap: wrap; gap: 5px; }
 .tag { font-size: .78rem; background: var(--chip); padding: 2px 8px; border-radius: 999px; color: var(--muted); }
+.tag.more { border: 0; font: inherit; font-size: .78rem; cursor: pointer; color: var(--accent); }
 .warn { background: color-mix(in srgb, var(--avoid) 14%, transparent); color: var(--avoid); border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; font-size: .9rem; }
 .mine { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
 .stars button { background: none; border: 0; font-size: 1.3rem; line-height: 1; padding: 0 1px; cursor: pointer; color: var(--line); }

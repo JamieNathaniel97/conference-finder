@@ -4,7 +4,7 @@ A small offline-capable web app (PWA) for finding and tracking ocean science con
 
 **Live:** https://jamienathaniel97.github.io/conference-finder/
 
-- Filter by topic group (Ocean & marine, Computer science, Finance & economics) and subtopic, region, reputation tier and date.
+- Filter by topic group (Ocean & marine, Biology, Chemistry, Earth sciences, Atmosphere & climate, Physics & maths, Environment & policy, Engineering, Computer science, Finance) and subtopic, region, reputation tier and date.
 - Each listing shows dates, location, themes, price, abstract deadline, organiser and credibility.
 - Track your own status (interested → submitted → registered → attended), star ratings, notes and deadlines. These are stored only on your device; use Export/Import to back up or move them.
 - Known predatory organisers are flagged automatically.
