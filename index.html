@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conference Finder</title>
+<meta name="description" content="Search and track ocean science conferences.">
+<meta name="theme-color" content="#0b3d5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Conference Finder</h1>
+    <input id="q" type="search" placeholder="Search names, themes, cities…" aria-label="Search">
+    <nav class="tabs" role="tablist">
+      <button data-view="all" class="on">All</button>
+      <button data-view="mine">My list</button>
+      <button data-view="deadlines">Deadlines</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <details id="filters" open>
+    <summary>Filters <span id="filterCount"></span></summary>
+    <div class="fgroup">
+      <div class="flabel">Topic <button class="link" id="catAll">all ocean</button> · <button class="link" id="catNone">clear</button></div>
+      <div id="cats" class="chips"></div>
+    </div>
+    <div class="fgroup">
+      <div class="flabel">Region <button class="link" id="regAll">all</button></div>
+      <div id="regions" class="chips"></div>
+    </div>
+    <div class="fgroup row">
+      <label>Reputation
+        <select id="tier">
+          <option value="">Any (hide "avoid")</option>
+          <option value="flagship">Flagship only</option>
+          <option value="solid">Solid or better</option>
+          <option value="all">Show everything</option>
+        </select>
+      </label>
+      <label>From <input type="month" id="from"></label>
+      <label>To <input type="month" id="to"></label>
+      <label>Sort
+        <select id="sort">
+          <option value="date">Date</option>
+          <option value="name">Name</option>
+          <option value="rating">My rating</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="past"> Show past</label>
+    </div>
+  </details>
+
+  <p id="summary" class="muted"></p>
+  <div id="list"></div>
+
+  <footer class="foot">
+    <p>Data last updated <span id="updated"></span>. Conferences marked <b>provisional</b> have unconfirmed dates or venues. Always check the official site before booking.</p>
+    <p>
+      <a id="suggest" target="_blank" rel="noopener">Suggest a conference or correction</a> ·
+      <button class="link" id="export">Export my data</button> ·
+      <button class="link" id="importBtn">Import</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </p>
+    <p class="muted">Your statuses, ratings and notes are saved only on this device.</p>
+  </footer>
+</main>
+
+<template id="cardTpl">
+  <article class="card">
+    <div class="warn" hidden></div>
+    <div class="head">
+      <h2><a class="name" target="_blank" rel="noopener"></a></h2>
+      <div class="badges"></div>
+    </div>
+    <div class="meta"></div>
+    <p class="themes"></p>
+    <dl class="facts"></dl>
+    <div class="tags"></div>
+    <div class="mine">
+      <select class="status" aria-label="My status">
+        <option value="">— Not tracking</option>
+        <option value="interested">Interested</option>
+        <option value="submitted">Abstract submitted</option>
+        <option value="registered">Registered</option>
+        <option value="attended">Attended</option>
+        <option value="skip">Not for me</option>
+      </select>
+      <span class="stars" role="radiogroup" aria-label="My rating"></span>
+      <button class="link notesBtn">Notes</button>
+    </div>
+    <textarea class="notes" placeholder="Your notes: worth it? good sessions? costs?" hidden></textarea>
+  </article>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>

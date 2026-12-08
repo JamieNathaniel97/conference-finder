@@ -1,0 +1,267 @@
+"use strict";
+
+const REPO = "https://github.com/JamieNathaniel97/conference-finder";
+const MINE_KEY = "cf-mine-v1";     // personal statuses, ratings, notes
+const PREF_KEY = "cf-prefs-v1";    // remembered filters
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const TIER_LABEL = { flagship: "Flagship", solid: "Solid", niche: "Niche", avoid: "Avoid" };
+const STATUS_ACTIVE = ["interested", "submitted", "registered", "attended"];
+
+const $ = s => document.querySelector(s);
+let DATA = null;
+let mine = load(MINE_KEY, {});
+const state = Object.assign({
+  view: "all", q: "", cats: null, regions: null, tier: "", from: "", to: "", sort: "date", past: false
+}, load(PREF_KEY, {}));
+state.q = "";
+
+function load(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+}
+function saveMine() { localStorage.setItem(MINE_KEY, JSON.stringify(mine)); }
+// Sets don't survive JSON, so cats/regions are stored as lists.
+function savePrefs() {
+  const { q, cats, regions, ...rest } = state;
+  localStorage.setItem(PREF_KEY, JSON.stringify({ ...rest, catsList: [...cats], regionsList: [...regions] }));
+}
+function entry(id) { return mine[id] || (mine[id] = {}); }
+
+const today = new Date().toISOString().slice(0, 10);
+
+function fmtDate(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+function fmtRange(a, b) {
+  if (!b || a === b) return fmtDate(a);
+  const [ya, ma, da] = a.split("-").map(Number);
+  const [yb, mb, db] = b.split("-").map(Number);
+  if (ya === yb && ma === mb) return `${da}–${db} ${MONTHS[ma - 1]} ${ya}`;
+  if (ya === yb) return `${da} ${MONTHS[ma - 1]} – ${db} ${MONTHS[mb - 1]} ${ya}`;
+  return `${fmtDate(a)} – ${fmtDate(b)}`;
+}
+function daysUntil(iso) {
+  return Math.round((new Date(iso) - new Date(today)) / 86400000);
+}
+function avoidMatch(c) {
+  const hay = `${c.organiser} ${c.url}`.toLowerCase();
+  return DATA.avoidOrganisers.find(o => o.match.some(m => hay.includes(m)));
+}
+// The deadline to show: your own if you've entered one, otherwise the listed one.
+function deadlineOf(c) { return (mine[c.id] && mine[c.id].deadline) || c.deadline || null; }
+
+/* ---------- filtering ---------- */
+function visible() {
+  const q = state.q.trim().toLowerCase();
+  const tierOk = {
+    "": t => t !== "avoid",
+    flagship: t => t === "flagship",
+    solid: t => t === "flagship" || t === "solid",
+    all: () => true
+  }[state.tier] || (t => t !== "avoid");
+
+  let list = DATA.conferences.filter(c => {
+    const m = mine[c.id] || {};
+    if (state.view === "mine" && !STATUS_ACTIVE.includes(m.status)) return false;
+    if (state.view === "deadlines" && !["interested", "submitted"].includes(m.status)) return false;
+    if (!state.past && (c.end || c.start) < today && state.view !== "mine") return false;
+    if (!c.categories.some(k => state.cats.has(k))) return false;
+    if (!state.regions.has(c.region)) return false;
+    if (state.view === "all" && !tierOk(c.tier)) return false;
+    if (state.from && c.start.slice(0, 7) < state.from) return false;
+    if (state.to && c.start.slice(0, 7) > state.to) return false;
+    if (q) {
+      const hay = [c.name, c.themes, c.city, c.country, c.organiser, m.notes || ""].join(" ").toLowerCase();
+      if (!q.split(/\s+/).every(w => hay.includes(w))) return false;
+    }
+    return true;
+  });
+
+  if (state.view === "deadlines") {
+    list.sort((a, b) => (deadlineOf(a) || "9999").localeCompare(deadlineOf(b) || "9999") || a.start.localeCompare(b.start));
+  } else if (state.sort === "name") {
+    list.sort((a, b) => a.name.localeCompare(b.name));
+  } else if (state.sort === "rating") {
+    list.sort((a, b) => ((mine[b.id] || {}).rating || 0) - ((mine[a.id] || {}).rating || 0) || a.start.localeCompare(b.start));
+  } else {
+    list.sort((a, b) => a.start.localeCompare(b.start));
+  }
+  return list;
+}
+
+/* ---------- rendering ---------- */
+function render() {
+  const list = visible();
+  const box = $("#list");
+  box.innerHTML = "";
+  const n = list.length;
+  const viewWord = { all: "conferences", mine: "on your list", deadlines: "you're planning to submit to" }[state.view];
+  $("#summary").textContent = state.view === "all" ? `${n} ${n === 1 ? "conference" : viewWord}` : `${n} ${viewWord}`;
+
+  if (!n) {
+    const msg = {
+      all: "No conferences match these filters.",
+      mine: "Nothing on your list yet. Set a status on any conference (e.g. Interested) to track it here.",
+      deadlines: "Mark conferences as Interested or Abstract submitted to see their deadlines here. You can add your own deadline date in Notes."
+    }[state.view];
+    box.innerHTML = `<div class="empty">${msg}</div>`;
+  }
+  for (const c of list) box.appendChild(card(c));
+
+  const nCats = Object.keys(DATA.categories).length, nReg = DATA.regions.length;
+  const active = (state.cats.size < nCats) + (state.regions.size < nReg) + !!state.tier + !!state.from + !!state.to + state.past;
+  $("#filterCount").textContent = active ? `(${active} active)` : "";
+}
+
+function card(c) {
+  const el = $("#cardTpl").content.firstElementChild.cloneNode(true);
+  const m = mine[c.id] || {};
+  if ((c.end || c.start) < today) el.classList.add("past");
+
+  const a = el.querySelector(".name");
+  a.textContent = c.name; a.href = c.url;
+
+  const badges = el.querySelector(".badges");
+  badges.innerHTML = `<span class="badge ${c.tier}" title="Reputation tier">${TIER_LABEL[c.tier]}</span>` +
+    (c.status === "provisional" ? `<span class="badge prov" title="Dates or venue not yet confirmed">Provisional</span>` : "");
+
+  const bad = avoidMatch(c);
+  if (bad || c.tier === "avoid") {
+    const w = el.querySelector(".warn");
+    w.hidden = false;
+    w.textContent = "⚠ Likely predatory. " + (bad ? `${bad.name}: ${bad.reason}` : "Flagged as not worth attending.");
+  }
+
+  el.querySelector(".meta").textContent =
+    `${fmtRange(c.start, c.end)} · ${c.city}, ${c.country} · ${c.format}` + (c.dateNote ? ` (${c.dateNote})` : "");
+  el.querySelector(".themes").textContent = c.themes;
+
+  const dl = deadlineOf(c);
+  let dlText = c.deadlineNote || "TBA";
+  let soon = false;
+  if (dl) {
+    const d = daysUntil(dl);
+    dlText = fmtDate(dl) + (d >= 0 ? ` (${d} days)` : " (passed)") + (m.deadline ? " · your date" : "");
+    soon = d >= 0 && d <= 30;
+  }
+  const credibility = [c.society && "society-run", c.indexed && "indexed proceedings"].filter(Boolean).join(", ") || "independent / commercial";
+  el.querySelector(".facts").innerHTML = "";
+  const facts = [["Price", c.price], ["Deadline", dlText, soon], ["Organiser", c.organiser], ["Credibility", credibility]];
+  for (const [k, v, hot] of facts) {
+    const dt = document.createElement("dt"); dt.textContent = k;
+    const dd = document.createElement("dd"); dd.textContent = v; if (hot) dd.className = "soon";
+    el.querySelector(".facts").append(dt, dd);
+  }
+
+  el.querySelector(".tags").innerHTML = c.categories
+    .map(k => `<span class="tag">${DATA.categories[k] || k}</span>`).join("");
+
+  // personal tracking
+  const st = el.querySelector(".status");
+  st.value = m.status || "";
+  st.onchange = () => { entry(c.id).status = st.value; saveMine(); if (state.view !== "all") render(); };
+
+  const stars = el.querySelector(".stars");
+  const drawStars = () => {
+    stars.innerHTML = "";
+    for (let i = 1; i <= 5; i++) {
+      const b = document.createElement("button");
+      b.textContent = "★"; b.title = `${i} star${i > 1 ? "s" : ""}`;
+      b.setAttribute("aria-label", b.title);
+      if ((entry(c.id).rating || 0) >= i) b.classList.add("on");
+      b.onclick = () => { const e = entry(c.id); e.rating = e.rating === i ? 0 : i; saveMine(); drawStars(); };
+      stars.appendChild(b);
+    }
+  };
+  drawStars();
+
+  const notesBtn = el.querySelector(".notesBtn");
+  const notes = el.querySelector(".notes");
+  const dlWrap = document.createElement("label");
+  dlWrap.className = "muted"; dlWrap.hidden = true;
+  dlWrap.innerHTML = `My abstract deadline: <input type="date">`;
+  const dlInput = dlWrap.querySelector("input");
+  dlInput.value = m.deadline || "";
+  dlInput.onchange = () => { entry(c.id).deadline = dlInput.value; saveMine(); render(); };
+  notes.after(dlWrap);
+  notes.value = m.notes || "";
+  if (m.notes) notesBtn.textContent = "Notes ✎";
+  notesBtn.onclick = () => { notes.hidden = !notes.hidden; dlWrap.hidden = notes.hidden; if (!notes.hidden) notes.focus(); };
+  notes.oninput = () => { entry(c.id).notes = notes.value; saveMine(); };
+  return el;
+}
+
+/* ---------- filter controls ---------- */
+function buildChips(container, items, set, label) {
+  container.innerHTML = "";
+  for (const key of items) {
+    const b = document.createElement("button");
+    b.className = "chip" + (set.has(key) ? " on" : "");
+    b.textContent = label(key);
+    b.onclick = () => { set.has(key) ? set.delete(key) : set.add(key); b.classList.toggle("on"); savePrefs(); render(); };
+    container.appendChild(b);
+  }
+}
+function syncControls() {
+  buildChips($("#cats"), Object.keys(DATA.categories), state.cats, k => DATA.categories[k]);
+  buildChips($("#regions"), DATA.regions, state.regions, r => r);
+  $("#tier").value = state.tier; $("#from").value = state.from; $("#to").value = state.to;
+  $("#sort").value = state.sort; $("#past").checked = state.past;
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.view === state.view));
+}
+
+function wire() {
+  $("#q").oninput = e => { state.q = e.target.value; render(); };
+  for (const id of ["tier", "from", "to", "sort"]) $("#" + id).onchange = e => { state[id] = e.target.value; savePrefs(); render(); };
+  $("#past").onchange = e => { state.past = e.target.checked; savePrefs(); render(); };
+  $("#catAll").onclick = () => { state.cats = new Set(Object.keys(DATA.categories)); syncControls(); savePrefs(); render(); };
+  $("#catNone").onclick = () => { state.cats = new Set(); syncControls(); savePrefs(); render(); };
+  $("#regAll").onclick = () => { state.regions = new Set(DATA.regions); syncControls(); savePrefs(); render(); };
+  document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+    state.view = b.dataset.view; syncControls(); savePrefs(); render(); window.scrollTo(0, 0);
+  });
+
+  const body = "Conference name:\nDates:\nLocation:\nWebsite:\n\nCorrection / rating suggestion (flagship, solid, niche, avoid) and why:\n";
+  $("#suggest").href = `${REPO}/issues/new?title=${encodeURIComponent("Conference suggestion: ")}&body=${encodeURIComponent(body)}`;
+
+  $("#export").onclick = () => {
+    const blob = new Blob([JSON.stringify({ app: "conference-finder", exported: today, mine }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = `conference-finder-${today}.json`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  $("#importBtn").onclick = () => $("#importFile").click();
+  $("#importFile").onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const data = JSON.parse(await f.text());
+      if (!data.mine || typeof data.mine !== "object") throw new Error("not an export file");
+      for (const [id, v] of Object.entries(data.mine)) mine[id] = Object.assign(entry(id), v);
+      saveMine(); render();
+      alert(`Imported data for ${Object.keys(data.mine).length} conferences.`);
+    } catch (err) { alert("Couldn't import that file: " + err.message); }
+    e.target.value = "";
+  };
+}
+
+/* ---------- start ---------- */
+async function start() {
+  try {
+    const res = await fetch("data/conferences.json", { cache: "no-cache" });
+    DATA = await res.json();
+  } catch {
+    $("#list").innerHTML = `<div class="empty">Couldn't load the conference list. Check your connection and reload.</div>`;
+    return;
+  }
+  const saved = load(PREF_KEY, {});
+  state.cats = new Set(Array.isArray(saved.catsList) ? saved.catsList : Object.keys(DATA.categories));
+  state.regions = new Set(Array.isArray(saved.regionsList) ? saved.regionsList : DATA.regions);
+  $("#updated").textContent = fmtDate(DATA.updated);
+  if (innerWidth < 700) $("#filters").open = false;  // keep the list visible on phones
+  syncControls(); wire(); render();
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+start();
