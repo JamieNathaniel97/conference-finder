@@ -90,7 +90,8 @@
       "name": "Medicine & health",
       "categories": {
         "oncology": "Oncology & cancer",
-        "pubhealth": "Public & global health"
+        "pubhealth": "Public & global health",
+        "cardiology": "Cardiology"
       }
     },
     {
@@ -116,7 +117,8 @@
       "categories": {
         "history": "History",
         "linguistics": "Linguistics",
-        "literature": "Languages & literature"
+        "literature": "Languages & literature",
+        "philosophy": "Philosophy"
       }
     },
     {
@@ -158,7 +160,8 @@
       "id": "agri",
       "name": "Agriculture & food",
       "categories": {
-        "food": "Food science & technology"
+        "food": "Food science & technology",
+        "agronomy": "Agronomy & soil science"
       }
     },
     {
@@ -2585,6 +2588,193 @@
       "organiser": "Institute of Food Technologists",
       "url": "https://www.ift.org/",
       "tier": "solid"
+    },
+    {
+      "id": "esc27",
+      "name": "ESC Congress 2027",
+      "start": "2027-08-27",
+      "end": "2027-08-30",
+      "city": "Milan",
+      "country": "Italy",
+      "region": "Europe",
+      "format": "Hybrid",
+      "categories": [
+        "cardiology"
+      ],
+      "themes": "European Society of Cardiology's annual congress, the world's largest cardiovascular meeting, with late-breaking trials and new guidelines.",
+      "deadlineNote": "TBA",
+      "organiser": "European Society of Cardiology",
+      "url": "https://www.escardio.org/events/congresses/esc-congress",
+      "tier": "flagship",
+      "status": "confirmed",
+      "price": "TBA",
+      "society": true
+    },
+    {
+      "id": "aacr27",
+      "name": "AACR Annual Meeting 2027",
+      "start": "2027-04-02",
+      "end": "2027-04-07",
+      "city": "Orlando",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "oncology"
+      ],
+      "themes": "American Association for Cancer Research's flagship meeting covering basic, translational and clinical cancer research.",
+      "organiser": "American Association for Cancer Research",
+      "url": "https://www.aacr.org/meeting/aacr-annual-meeting-2027/",
+      "tier": "flagship",
+      "status": "confirmed",
+      "format": "In person",
+      "price": "TBA",
+      "society": true
+    },
+    {
+      "id": "esmo27",
+      "name": "ESMO Congress 2027",
+      "start": "2027-09-17",
+      "end": "2027-09-21",
+      "city": "Barcelona",
+      "country": "Spain",
+      "region": "Europe",
+      "format": "Hybrid",
+      "categories": [
+        "oncology"
+      ],
+      "themes": "European Society for Medical Oncology's annual congress: clinical oncology practice, trials and precision medicine.",
+      "organiser": "European Society for Medical Oncology",
+      "url": "https://www.esmo.org/meeting-calendar",
+      "tier": "flagship",
+      "status": "provisional",
+      "price": "TBA",
+      "society": true
+    },
+    {
+      "id": "ecer27",
+      "name": "ECER 2027 (European Conference on Educational Research)",
+      "start": "2027-08-31",
+      "end": "2027-09-03",
+      "dateNote": "Emerging Researchers' Conference 30-31 Aug 2027",
+      "city": "Debrecen",
+      "country": "Hungary",
+      "region": "Europe",
+      "categories": [
+        "edresearch"
+      ],
+      "themes": "Annual EERA conference on educational research. Theme: Learning Communities and Shared Futures in Education.",
+      "deadline": "2027-01-31",
+      "deadlineNote": "Submissions open 1 Dec 2026, close 31 Jan 2027; results 15 May 2027",
+      "organiser": "European Educational Research Association",
+      "url": "https://eera-ecer.de/conferences/ecer-2027-debrecen",
+      "tier": "flagship",
+      "status": "confirmed",
+      "format": "In person",
+      "price": "TBA",
+      "society": true
+    },
+    {
+      "id": "fens28",
+      "name": "FENS Forum 2028",
+      "start": "2028-07-08",
+      "end": "2028-07-12",
+      "city": "Glasgow",
+      "country": "UK",
+      "region": "Europe",
+      "categories": [
+        "neuroscience"
+      ],
+      "themes": "Federation of European Neuroscience Societies' biennial forum, Europe's largest neuroscience meeting, hosted by the BNA.",
+      "organiser": "FENS / British Neuroscience Association",
+      "url": "https://www.fens.org/news-activities/fens-and-societies-calendar/",
+      "tier": "flagship",
+      "status": "confirmed",
+      "format": "In person",
+      "price": "TBA",
+      "society": true
+    },
+    {
+      "id": "cospar28",
+      "name": "COSPAR 2028 (47th Scientific Assembly)",
+      "start": "2028-07-08",
+      "end": "2028-07-16",
+      "city": "Dubai",
+      "country": "United Arab Emirates",
+      "region": "Asia",
+      "categories": [
+        "astronomy",
+        "spaceeng",
+        "geophys"
+      ],
+      "themes": "Biennial Committee on Space Research assembly covering space and planetary science, Earth observation and life sciences in space.",
+      "organiser": "COSPAR",
+      "url": "https://cosparhq.cnes.fr/",
+      "tier": "flagship",
+      "status": "provisional",
+      "format": "In person",
+      "price": "TBA",
+      "society": true
+    },
+    {
+      "id": "asacssa27",
+      "name": "ASA, CSSA & SSSA International Annual Meeting 2027",
+      "start": "2027-10-31",
+      "end": "2027-11-03",
+      "city": "Columbus",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "agronomy",
+        "food"
+      ],
+      "themes": "Joint annual meeting of the agronomy, crop science and soil science societies: cropping systems, soils, climate and sustainable agriculture.",
+      "organiser": "American Society of Agronomy / CSSA / SSSA",
+      "url": "https://www.acsmeetings.org/",
+      "tier": "flagship",
+      "status": "provisional",
+      "format": "In person",
+      "price": "TBA",
+      "society": true
+    },
+    {
+      "id": "apaeast27",
+      "name": "APA Eastern Division Meeting 2027",
+      "start": "2027-01-13",
+      "end": "2027-01-16",
+      "city": "Boston",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "philosophy"
+      ],
+      "themes": "Largest annual gathering of American philosophers, with hundreds of sessions across all areas of philosophy.",
+      "organiser": "American Philosophical Association",
+      "url": "https://www.apaonline.org/page/meetings",
+      "tier": "flagship",
+      "status": "provisional",
+      "format": "In person",
+      "price": "TBA",
+      "society": true
+    },
+    {
+      "id": "isa27",
+      "name": "ISA Annual Convention 2027",
+      "start": "2027-03-21",
+      "end": "2027-03-24",
+      "city": "Atlanta",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "polisci"
+      ],
+      "themes": "International Studies Association convention: international relations, security, political economy and global politics.",
+      "organiser": "International Studies Association",
+      "url": "https://www.isanet.org/",
+      "tier": "flagship",
+      "status": "provisional",
+      "format": "In person",
+      "price": "TBA",
+      "society": true
     },
     {
       "id": "omics-ocean27",
