@@ -303,7 +303,22 @@ async function start() {
   syncControls(); wire(); render();
 }
 
+// If anything goes wrong, show a way out instead of a blank page:
+// clear the offline copy and reload the latest version.
+function showRecovery(err) {
+  console.error(err);
+  $("#list").innerHTML = `<div class="empty">Something went wrong loading the app.<br><br>
+    <button class="primary" id="repair" style="max-width:280px">Reload latest version</button></div>`;
+  $("#repair").onclick = async () => {
+    try {
+      const regs = await navigator.serviceWorker?.getRegistrations() || [];
+      await Promise.all(regs.map(r => r.unregister()));
+      await Promise.all((await caches.keys()).map(k => caches.delete(k)));
+    } finally { location.reload(); }
+  };
+}
+
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 }
-start();
+start().catch(showRecovery);
