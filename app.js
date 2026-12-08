@@ -12,11 +12,31 @@ const TIER_INFO = {
   avoid: "Predatory or poor value (hidden by default)"
 };
 const DEFAULT_TIERS = ["flagship", "solid", "niche"];
-const STATUS_ACTIVE = ["interested", "submitted", "registered", "attended"];
+// Progress stages for conferences on My list, in order. Each has its own colour (styles.css).
+const STAGES = [
+  ["abstract", "Abstract submitted"],
+  ["accepted", "Abstract accepted"],
+  ["registered", "Registered"],
+  ["travel", "Travel booked"],
+  ["attended", "Attended"],
+];
 
 const $ = s => document.querySelector(s);
 let DATA = null;
 let mine = load(MINE_KEY, {});
+// Older versions used a single status dropdown; convert it to My list + progress ticks.
+for (const m of Object.values(mine)) {
+  if (!("status" in m)) continue;
+  if (["interested", "submitted", "registered", "attended"].includes(m.status)) {
+    m.onList = true;
+    m.stages = m.stages || {};
+    if (m.status === "submitted") m.stages.abstract = true;
+    if (m.status === "registered") m.stages.registered = true;
+    if (m.status === "attended") m.stages.attended = true;
+  }
+  delete m.status;
+}
+localStorage.setItem(MINE_KEY, JSON.stringify(mine));
 const state = Object.assign({
   view: "all", q: "", cats: null, regions: null, tiers: null, from: "", to: "", sort: "date", past: false
 }, load(PREF_KEY, {}));
@@ -67,8 +87,8 @@ function visible() {
   const q = state.q.trim().toLowerCase();
   let list = DATA.conferences.filter(c => {
     const m = mine[c.id] || {};
-    if (state.view === "mine" && !STATUS_ACTIVE.includes(m.status)) return false;
-    if (state.view === "deadlines" && !["interested", "submitted"].includes(m.status)) return false;
+    if (state.view !== "all" && !m.onList) return false;
+    if (state.view === "deadlines" && m.stages && m.stages.attended) return false;
     if (!state.past && (c.end || c.start) < today && state.view !== "mine") return false;
     if (!c.categories.some(k => state.cats.has(k))) return false;
     if (DATA.regions.includes(c.region) && !state.regions.has(c.region)) return false;  // location TBA always shows
@@ -111,12 +131,13 @@ function render() {
   if (!n) {
     const msg = {
       all: "No conferences match these filters.",
-      mine: "Nothing on your list yet. Set a status on any conference (e.g. Interested) to track it here.",
-      deadlines: "Mark conferences as Interested or Abstract submitted to see their deadlines here. You can add your own deadline date in Notes."
+      mine: "Nothing on your list yet. Tap \u201cAdd to My List\u201d on any conference to track it here.",
+      deadlines: "Add conferences to My List to see their deadlines here. You can add your own deadline date in Notes."
     }[state.view];
     box.innerHTML = `<div class="empty">${msg}</div>`;
   }
   for (const c of list) box.appendChild(card(c));
+  updateMineCount();
 
   const tiersDefault = state.tiers.size === DEFAULT_TIERS.length && DEFAULT_TIERS.every(t => state.tiers.has(t));
   const active = (state.cats.size < Object.keys(DATA.categories).length) + (state.regions.size < DATA.regions.length) +
@@ -181,10 +202,52 @@ function card(c) {
     tagBox.appendChild(more);
   }
 
-  // personal tracking
-  const st = el.querySelector(".status");
-  st.value = m.status || "";
-  st.onchange = () => { entry(c.id).status = st.value; saveMine(); if (state.view !== "all") render(); };
+  // My list button: "Add to My List" on the All tab, "Remove from My List" on My list / Deadlines.
+  const listBtn = el.querySelector(".listBtn");
+  const drawListBtn = () => {
+    const on = !!entry(c.id).onList;
+    listBtn.classList.toggle("added", on && state.view === "all");
+    listBtn.classList.toggle("remove", state.view !== "all");
+    listBtn.textContent = state.view !== "all" ? "Remove from My List" : on ? "\u2713 On My List" : "+ Add to My List";
+    listBtn.title = on && state.view === "all" ? "Tap to remove from My List" : "";
+  };
+  listBtn.onclick = () => {
+    const e = entry(c.id);
+    e.onList = !e.onList;  // progress ticks are kept, so re-adding restores them
+    saveMine(); updateMineCount();
+    if (state.view !== "all") render(); else drawListBtn();
+  };
+  drawListBtn();
+
+  // Progress ticks, shown beside the card on My list and Deadlines.
+  if (state.view !== "all" && m.onList) {
+    const aside = el.querySelector(".progress");
+    aside.hidden = false;
+    const paint = () => {
+      const s = entry(c.id).stages || {};
+      const top = [...STAGES].reverse().find(([k]) => s[k]);
+      if (top) el.dataset.stage = top[0]; else delete el.dataset.stage;
+    };
+    for (const [key, label] of STAGES) {
+      const lab = document.createElement("label");
+      lab.className = "stage"; lab.dataset.s = key;
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.checked = !!(m.stages && m.stages[key]);
+      lab.classList.toggle("on", box.checked);
+      box.onchange = () => {
+        const e = entry(c.id);
+        e.stages = e.stages || {};
+        e.stages[key] = box.checked;
+        lab.classList.toggle("on", box.checked);
+        saveMine(); paint();
+      };
+      const t = document.createElement("span"); t.textContent = label;
+      lab.append(box, t);
+      aside.appendChild(lab);
+    }
+    paint();
+  }
 
   const stars = el.querySelector(".stars");
   const drawStars = () => {
@@ -214,6 +277,11 @@ function card(c) {
   notesBtn.onclick = () => { notes.hidden = !notes.hidden; dlWrap.hidden = notes.hidden; if (!notes.hidden) notes.focus(); };
   notes.oninput = () => { entry(c.id).notes = notes.value; saveMine(); };
   return el;
+}
+
+function updateMineCount() {
+  const n = Object.values(mine).filter(m => m.onList).length;
+  $("#mineCount").textContent = n ? `(${n})` : "";
 }
 
 /* ---------- filters screen ---------- */
@@ -361,8 +429,9 @@ function wire() {
       const data = JSON.parse(await f.text());
       if (!data.mine || typeof data.mine !== "object") throw new Error("not an export file");
       for (const [id, v] of Object.entries(data.mine)) mine[id] = Object.assign(entry(id), v);
-      saveMine(); render();
+      saveMine();
       alert(`Imported data for ${Object.keys(data.mine).length} conferences.`);
+      location.reload();  // reload so older exports get converted to the current format
     } catch (err) { alert("Couldn't import that file: " + err.message); }
     e.target.value = "";
   };

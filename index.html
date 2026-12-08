@@ -24,7 +24,7 @@
     <input id="q" type="search" placeholder="Search names, themes, cities…" aria-label="Search">
     <nav class="tabs" role="tablist">
       <button data-view="all" class="on">All</button>
-      <button data-view="mine">My list</button>
+      <button data-view="mine">My list <span id="mineCount"></span></button>
       <button data-view="deadlines">Deadlines</button>
     </nav>
   </div>
@@ -53,7 +53,7 @@
       <button class="link" id="importBtn">Import</button>
       <input type="file" id="importFile" accept="application/json" hidden>
     </p>
-    <p class="muted">Your statuses, ratings and notes are saved only on this device.</p>
+    <p class="muted">Your list, progress, ratings and notes are saved only on this device.</p>
   </footer>
 </main>
 
@@ -95,6 +95,7 @@
 
 <template id="cardTpl">
   <article class="card">
+   <div class="cardMain">
     <div class="warn" hidden></div>
     <div class="head">
       <h2><a class="name" target="_blank" rel="noopener"></a></h2>
@@ -105,18 +106,15 @@
     <dl class="facts"></dl>
     <div class="tags"></div>
     <div class="mine">
-      <select class="status" aria-label="My status">
-        <option value="">— Not tracking</option>
-        <option value="interested">Interested</option>
-        <option value="submitted">Abstract submitted</option>
-        <option value="registered">Registered</option>
-        <option value="attended">Attended</option>
-        <option value="skip">Not for me</option>
-      </select>
+      <button class="listBtn"></button>
       <span class="stars" role="radiogroup" aria-label="My rating"></span>
       <button class="link notesBtn">Notes</button>
     </div>
     <textarea class="notes" placeholder="Your notes: worth it? good sessions? costs?" hidden></textarea>
+   </div>
+   <aside class="progress" aria-label="My progress" hidden>
+     <div class="ptitle">Progress</div>
+   </aside>
   </article>
 </template>
 
