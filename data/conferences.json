@@ -90,7 +90,8 @@
       "name": "Medicine & health",
       "categories": {
         "oncology": "Oncology & cancer",
-        "pubhealth": "Public & global health"
+        "pubhealth": "Public & global health",
+        "cardiology": "Cardiology"
       }
     },
     {
@@ -116,7 +117,8 @@
       "categories": {
         "history": "History",
         "linguistics": "Linguistics",
-        "literature": "Languages & literature"
+        "literature": "Languages & literature",
+        "philosophy": "Philosophy"
       }
     },
     {
@@ -158,7 +160,8 @@
       "id": "agri",
       "name": "Agriculture & food",
       "categories": {
-        "food": "Food science & technology"
+        "food": "Food science & technology",
+        "agronomy": "Agronomy & soil science"
       }
     },
     {
@@ -2596,7 +2599,7 @@
       "region": "Europe",
       "format": "Hybrid",
       "categories": [
-        "pubhealth"
+        "cardiology"
       ],
       "themes": "European Society of Cardiology's annual congress, the world's largest cardiovascular meeting, with late-breaking trials and new guidelines.",
       "deadlineNote": "TBA",
@@ -2613,7 +2616,7 @@
       "start": "2027-04-02",
       "end": "2027-04-07",
       "city": "Orlando",
-      "country": "United States",
+      "country": "USA",
       "region": "North America",
       "categories": [
         "oncology"
@@ -2676,7 +2679,7 @@
       "start": "2028-07-08",
       "end": "2028-07-12",
       "city": "Glasgow",
-      "country": "United Kingdom",
+      "country": "UK",
       "region": "Europe",
       "categories": [
         "neuroscience"
@@ -2718,9 +2721,10 @@
       "start": "2027-10-31",
       "end": "2027-11-03",
       "city": "Columbus",
-      "country": "United States",
+      "country": "USA",
       "region": "North America",
       "categories": [
+        "agronomy",
         "food"
       ],
       "themes": "Joint annual meeting of the agronomy, crop science and soil science societies: cropping systems, soils, climate and sustainable agriculture.",
@@ -2738,10 +2742,10 @@
       "start": "2027-01-13",
       "end": "2027-01-16",
       "city": "Boston",
-      "country": "United States",
+      "country": "USA",
       "region": "North America",
       "categories": [
-        "history"
+        "philosophy"
       ],
       "themes": "Largest annual gathering of American philosophers, with hundreds of sessions across all areas of philosophy.",
       "organiser": "American Philosophical Association",
@@ -2758,7 +2762,7 @@
       "start": "2027-03-21",
       "end": "2027-03-24",
       "city": "Atlanta",
-      "country": "United States",
+      "country": "USA",
       "region": "North America",
       "categories": [
         "polisci"
