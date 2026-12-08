@@ -15,7 +15,13 @@
 <header class="top">
   <div class="wrap">
     <h1>Conference Finder</h1>
-    <input id="q" type="search" placeholder="Search names, themes, cities…" aria-label="Search">
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="Search names, themes, cities…" aria-label="Search">
+      <button id="openFilters" class="filterBtn" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/></svg>
+        Filters <span id="filterCount"></span>
+      </button>
+    </div>
     <nav class="tabs" role="tablist">
       <button data-view="all" class="on">All</button>
       <button data-view="mine">My list</button>
@@ -25,38 +31,6 @@
 </header>
 
 <main class="wrap">
-  <details id="filters" open>
-    <summary>Filters <span id="filterCount"></span></summary>
-    <div class="fgroup">
-      <div class="flabel">Topic <button class="link" id="catAll">all ocean</button> · <button class="link" id="catNone">clear</button></div>
-      <div id="cats" class="chips"></div>
-    </div>
-    <div class="fgroup">
-      <div class="flabel">Region <button class="link" id="regAll">all</button></div>
-      <div id="regions" class="chips"></div>
-    </div>
-    <div class="fgroup row">
-      <label>Reputation
-        <select id="tier">
-          <option value="">Any (hide "avoid")</option>
-          <option value="flagship">Flagship only</option>
-          <option value="solid">Solid or better</option>
-          <option value="all">Show everything</option>
-        </select>
-      </label>
-      <label>From <input type="month" id="from"></label>
-      <label>To <input type="month" id="to"></label>
-      <label>Sort
-        <select id="sort">
-          <option value="date">Date</option>
-          <option value="name">Name</option>
-          <option value="rating">My rating</option>
-        </select>
-      </label>
-      <label class="check"><input type="checkbox" id="past"> Show past</label>
-    </div>
-  </details>
-
   <p id="summary" class="muted"></p>
   <div id="list"></div>
 
@@ -71,6 +45,51 @@
     <p class="muted">Your statuses, ratings and notes are saved only on this device.</p>
   </footer>
 </main>
+
+<section id="filterPanel" class="panel" role="dialog" aria-modal="true" aria-labelledby="fpTitle" hidden>
+  <header class="panelTop">
+    <div class="wrap">
+      <button class="back" id="closeFilters" aria-label="Back to list">←</button>
+      <h2 id="fpTitle">Filters</h2>
+      <button class="link light" id="resetFilters">Reset</button>
+    </div>
+  </header>
+  <div class="wrap panelBody">
+    <fieldset>
+      <legend>Topic</legend>
+      <div class="bulk"><button class="link" data-bulk="cats" data-on="1">Select all</button> · <button class="link" data-bulk="cats" data-on="0">Clear</button></div>
+      <div id="cats" class="checks"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Region</legend>
+      <div class="bulk"><button class="link" data-bulk="regions" data-on="1">Select all</button> · <button class="link" data-bulk="regions" data-on="0">Clear</button></div>
+      <div id="regions" class="checks"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Reputation</legend>
+      <div id="tiers" class="checks"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Dates</legend>
+      <div class="row">
+        <label>From <input type="month" id="from"></label>
+        <label>To <input type="month" id="to"></label>
+      </div>
+      <label class="check"><input type="checkbox" id="past"> Include past conferences</label>
+    </fieldset>
+    <fieldset>
+      <legend>Sort by</legend>
+      <select id="sort">
+        <option value="date">Date</option>
+        <option value="name">Name</option>
+        <option value="rating">My rating</option>
+      </select>
+    </fieldset>
+  </div>
+  <div class="panelFoot">
+    <div class="wrap"><button id="applyFilters" class="primary">Show conferences</button></div>
+  </div>
+</section>
 
 <template id="cardTpl">
   <article class="card">

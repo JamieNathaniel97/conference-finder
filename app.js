@@ -5,24 +5,34 @@ const MINE_KEY = "cf-mine-v1";     // personal statuses, ratings, notes
 const PREF_KEY = "cf-prefs-v1";    // remembered filters
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const TIER_LABEL = { flagship: "Flagship", solid: "Solid", niche: "Niche", avoid: "Avoid" };
+const TIER_INFO = {
+  flagship: "Major society meetings and top specialist meetings",
+  solid: "Established and worthwhile",
+  niche: "Specialist, small or trade shows",
+  avoid: "Predatory or poor value (hidden by default)"
+};
+const DEFAULT_TIERS = ["flagship", "solid", "niche"];
 const STATUS_ACTIVE = ["interested", "submitted", "registered", "attended"];
 
 const $ = s => document.querySelector(s);
 let DATA = null;
 let mine = load(MINE_KEY, {});
 const state = Object.assign({
-  view: "all", q: "", cats: null, regions: null, tier: "", from: "", to: "", sort: "date", past: false
+  view: "all", q: "", cats: null, regions: null, tiers: null, from: "", to: "", sort: "date", past: false
 }, load(PREF_KEY, {}));
 state.q = "";
+delete state.tier;  // replaced by the tiers checkboxes
 
 function load(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
 }
 function saveMine() { localStorage.setItem(MINE_KEY, JSON.stringify(mine)); }
-// Sets don't survive JSON, so cats/regions are stored as lists.
+// Sets don't survive JSON, so they are stored as lists.
 function savePrefs() {
-  const { q, cats, regions, ...rest } = state;
-  localStorage.setItem(PREF_KEY, JSON.stringify({ ...rest, catsList: [...cats], regionsList: [...regions] }));
+  const { q, cats, regions, tiers, catsList, regionsList, tiersList, ...rest } = state;
+  localStorage.setItem(PREF_KEY, JSON.stringify({
+    ...rest, catsList: [...cats], regionsList: [...regions], tiersList: [...tiers]
+  }));
 }
 function entry(id) { return mine[id] || (mine[id] = {}); }
 
@@ -53,13 +63,6 @@ function deadlineOf(c) { return (mine[c.id] && mine[c.id].deadline) || c.deadlin
 /* ---------- filtering ---------- */
 function visible() {
   const q = state.q.trim().toLowerCase();
-  const tierOk = {
-    "": t => t !== "avoid",
-    flagship: t => t === "flagship",
-    solid: t => t === "flagship" || t === "solid",
-    all: () => true
-  }[state.tier] || (t => t !== "avoid");
-
   let list = DATA.conferences.filter(c => {
     const m = mine[c.id] || {};
     if (state.view === "mine" && !STATUS_ACTIVE.includes(m.status)) return false;
@@ -67,7 +70,7 @@ function visible() {
     if (!state.past && (c.end || c.start) < today && state.view !== "mine") return false;
     if (!c.categories.some(k => state.cats.has(k))) return false;
     if (DATA.regions.includes(c.region) && !state.regions.has(c.region)) return false;  // location TBA always shows
-    if (state.view === "all" && !tierOk(c.tier)) return false;
+    if (state.view === "all" && !state.tiers.has(c.tier)) return false;
     if (state.from && c.start.slice(0, 7) < state.from) return false;
     if (state.to && c.start.slice(0, 7) > state.to) return false;
     if (q) {
@@ -108,9 +111,12 @@ function render() {
   }
   for (const c of list) box.appendChild(card(c));
 
-  const nCats = Object.keys(DATA.categories).length, nReg = DATA.regions.length;
-  const active = (state.cats.size < nCats) + (state.regions.size < nReg) + !!state.tier + !!state.from + !!state.to + state.past;
-  $("#filterCount").textContent = active ? `(${active} active)` : "";
+  const tiersDefault = state.tiers.size === DEFAULT_TIERS.length && DEFAULT_TIERS.every(t => state.tiers.has(t));
+  const active = (state.cats.size < Object.keys(DATA.categories).length) + (state.regions.size < DATA.regions.length) +
+    !tiersDefault + !!state.from + !!state.to + state.past;
+  $("#filterCount").textContent = active || "";
+  $("#openFilters").title = active ? `${active} filter${active > 1 ? "s" : ""} active` : "No filters active";
+  $("#applyFilters").textContent = n === 1 ? "Show 1 conference" : `Show ${n} conferences`;
 }
 
 function card(c) {
@@ -193,32 +199,66 @@ function card(c) {
   return el;
 }
 
-/* ---------- filter controls ---------- */
-function buildChips(container, items, set, label) {
+/* ---------- filters screen ---------- */
+function buildChecks(container, items, set, label, sub) {
   container.innerHTML = "";
   for (const key of items) {
-    const b = document.createElement("button");
-    b.className = "chip" + (set.has(key) ? " on" : "");
-    b.textContent = label(key);
-    b.onclick = () => { set.has(key) ? set.delete(key) : set.add(key); b.classList.toggle("on"); savePrefs(); render(); };
-    container.appendChild(b);
+    const lab = document.createElement("label");
+    const box = document.createElement("input");
+    box.type = "checkbox"; box.checked = set.has(key);
+    box.onchange = () => { box.checked ? set.add(key) : set.delete(key); savePrefs(); render(); };
+    const text = document.createElement("span");
+    text.textContent = label(key);
+    if (sub) { const s = document.createElement("span"); s.className = "sub"; s.textContent = sub(key); text.appendChild(s); }
+    lab.append(box, text);
+    container.appendChild(lab);
   }
 }
 function syncControls() {
-  buildChips($("#cats"), Object.keys(DATA.categories), state.cats, k => DATA.categories[k]);
-  buildChips($("#regions"), DATA.regions, state.regions, r => r);
-  $("#tier").value = state.tier; $("#from").value = state.from; $("#to").value = state.to;
+  buildChecks($("#cats"), Object.keys(DATA.categories), state.cats, k => DATA.categories[k]);
+  buildChecks($("#regions"), DATA.regions, state.regions, r => r);
+  buildChecks($("#tiers"), Object.keys(TIER_LABEL), state.tiers, t => TIER_LABEL[t], t => TIER_INFO[t]);
+  $("#from").value = state.from; $("#to").value = state.to;
   $("#sort").value = state.sort; $("#past").checked = state.past;
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.view === state.view));
+}
+function resetFilters() {
+  state.cats = new Set(Object.keys(DATA.categories));
+  state.regions = new Set(DATA.regions);
+  state.tiers = new Set(DEFAULT_TIERS);
+  state.from = state.to = ""; state.past = false; state.sort = "date";
+  syncControls(); savePrefs(); render();
+}
+
+// The filters screen gets its own history entry, so the phone's Back button closes it.
+function openFilters() {
+  $("#filterPanel").hidden = false;
+  document.body.classList.add("noscroll");
+  history.pushState({ filters: true }, "");
+}
+function closeFilters(fromHistory) {
+  if ($("#filterPanel").hidden) return;
+  $("#filterPanel").hidden = true;
+  document.body.classList.remove("noscroll");
+  if (!fromHistory && history.state && history.state.filters) history.back();
+  window.scrollTo(0, 0);
 }
 
 function wire() {
   $("#q").oninput = e => { state.q = e.target.value; render(); };
-  for (const id of ["tier", "from", "to", "sort"]) $("#" + id).onchange = e => { state[id] = e.target.value; savePrefs(); render(); };
+  for (const id of ["from", "to", "sort"]) $("#" + id).onchange = e => { state[id] = e.target.value; savePrefs(); render(); };
   $("#past").onchange = e => { state.past = e.target.checked; savePrefs(); render(); };
-  $("#catAll").onclick = () => { state.cats = new Set(Object.keys(DATA.categories)); syncControls(); savePrefs(); render(); };
-  $("#catNone").onclick = () => { state.cats = new Set(); syncControls(); savePrefs(); render(); };
-  $("#regAll").onclick = () => { state.regions = new Set(DATA.regions); syncControls(); savePrefs(); render(); };
+  document.querySelectorAll("[data-bulk]").forEach(b => b.onclick = () => {
+    const all = b.dataset.bulk === "cats" ? Object.keys(DATA.categories) : DATA.regions;
+    state[b.dataset.bulk] = new Set(b.dataset.on === "1" ? all : []);
+    syncControls(); savePrefs(); render();
+  });
+  $("#openFilters").onclick = openFilters;
+  $("#closeFilters").onclick = () => closeFilters();
+  $("#applyFilters").onclick = () => closeFilters();
+  $("#resetFilters").onclick = resetFilters;
+  window.addEventListener("popstate", () => closeFilters(true));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeFilters(); });
   document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
     state.view = b.dataset.view; syncControls(); savePrefs(); render(); window.scrollTo(0, 0);
   });
@@ -258,8 +298,8 @@ async function start() {
   const saved = load(PREF_KEY, {});
   state.cats = new Set(Array.isArray(saved.catsList) ? saved.catsList : Object.keys(DATA.categories));
   state.regions = new Set(Array.isArray(saved.regionsList) ? saved.regionsList : DATA.regions);
+  state.tiers = new Set(Array.isArray(saved.tiersList) ? saved.tiersList : DEFAULT_TIERS);
   $("#updated").textContent = fmtDate(DATA.updated);
-  if (innerWidth < 700) $("#filters").open = false;  // keep the list visible on phones
   syncControls(); wire(); render();
 }
 
