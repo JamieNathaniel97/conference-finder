@@ -50,9 +50,9 @@ function load(key, fallback) {
 function saveMine() { localStorage.setItem(MINE_KEY, JSON.stringify(mine)); }
 // Sets don't survive JSON, so they are stored as lists.
 function savePrefs() {
-  const { q, cats, regions, tiers, expanded, catsList, regionsList, tiersList, knownCats, ...rest } = state;
+  const { q, cats, regions, tiers, expanded, pinned, catsList, regionsList, tiersList, knownCats, pinnedList, ...rest } = state;
   localStorage.setItem(PREF_KEY, JSON.stringify({
-    ...rest, catsList: [...cats], regionsList: [...regions], tiersList: [...tiers],
+    ...rest, catsList: [...cats], regionsList: [...regions], tiersList: [...tiers], pinnedList: [...pinned],
     knownCats: Object.keys(DATA.categories)
   }));
 }
@@ -87,14 +87,18 @@ function visible() {
   const q = state.q.trim().toLowerCase();
   let list = DATA.conferences.filter(c => {
     const m = mine[c.id] || {};
-    if (state.view !== "all" && !m.onList) return false;
-    if (state.view === "deadlines" && m.stages && m.stages.attended) return false;
-    if (!state.past && (c.end || c.start) < today && state.view !== "mine") return false;
-    if (!c.categories.some(k => state.cats.has(k))) return false;
-    if (DATA.regions.includes(c.region) && !state.regions.has(c.region)) return false;  // location TBA always shows
-    if (state.view === "all" && !state.tiers.has(c.tier)) return false;
-    if (state.from && c.start.slice(0, 7) < state.from) return false;
-    if (state.to && c.start.slice(0, 7) > state.to) return false;
+    if (state.view !== "all") {
+      // My list and Deadlines are separate from the filters: everything you've added shows.
+      if (!m.onList) return false;
+      if (state.view === "deadlines" && m.stages && m.stages.attended) return false;
+    } else {
+      if (!state.past && (c.end || c.start) < today) return false;
+      if (!c.categories.some(k => state.cats.has(k))) return false;
+      if (DATA.regions.includes(c.region) && !state.regions.has(c.region)) return false;  // location TBA always shows
+      if (!state.tiers.has(c.tier)) return false;
+      if (state.from && c.start.slice(0, 7) < state.from) return false;
+      if (state.to && c.start.slice(0, 7) > state.to) return false;
+    }
     if (q) {
       const hay = [c.name, c.themes, c.city, c.country, c.organiser, m.notes || ""].join(" ").toLowerCase();
       if (!q.split(/\s+/).every(w => hay.includes(w))) return false;
@@ -316,7 +320,9 @@ function masterBox(set, keys) {
 function buildGroups() {
   const box = $("#cats");
   box.innerHTML = "";
-  for (const g of DATA.groups) {
+  // Pinned groups first, then the rest; both alphabetical (DATA.groups is already sorted).
+  const ordered = [...DATA.groups.filter(g => state.pinned.has(g.id)), ...DATA.groups.filter(g => !state.pinned.has(g.id))];
+  for (const g of ordered) {
     const keys = Object.keys(g.categories);
     const wrap = document.createElement("div");
     wrap.className = "group";
@@ -338,7 +344,16 @@ function buildGroups() {
     exp.setAttribute("aria-label", `${open ? "Hide" : "Show"} ${g.name} subtopics`);
     exp.innerHTML = `<span>${countFor(keys)}</span><span class="chev">▸</span>`;
     exp.onclick = () => { open ? state.expanded.delete(g.id) : state.expanded.add(g.id); buildGroups(); };
-    head.append(lab, exp);
+    const isPinned = state.pinned.has(g.id);
+    const pin = document.createElement("button");
+    pin.className = "pin" + (isPinned ? " on" : "");
+    pin.setAttribute("aria-pressed", isPinned);
+    pin.setAttribute("aria-label", `${isPinned ? "Unpin" : "Pin"} ${g.name}`);
+    pin.title = isPinned ? "Unpin" : "Pin to top";
+    pin.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 3l6 6-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4z" fill="${isPinned ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+    pin.onclick = () => { isPinned ? state.pinned.delete(g.id) : state.pinned.add(g.id); savePrefs(); buildGroups(); };
+    if (isPinned) wrap.classList.add("pinned");
+    head.append(lab, pin, exp);
     wrap.appendChild(head);
     if (open) {
       const subs = document.createElement("div");
@@ -392,6 +407,8 @@ function closeFilters(fromHistory) {
   $("#filterPanel").hidden = true;
   document.body.classList.remove("noscroll");
   if (!fromHistory && history.state && history.state.filters) history.back();
+  // Filters apply to the main list, so always land back there.
+  if (state.view !== "all") { state.view = "all"; syncControls(); savePrefs(); render(); }
   window.scrollTo(0, 0);
 }
 
@@ -461,6 +478,7 @@ async function start() {
   Object.keys(DATA.categories).forEach(k => { if (!known.has(k)) state.cats.add(k); });
   state.regions = new Set(Array.isArray(saved.regionsList) ? saved.regionsList : DATA.regions);
   state.tiers = new Set(Array.isArray(saved.tiersList) ? saved.tiersList : DEFAULT_TIERS);
+  state.pinned = new Set(Array.isArray(saved.pinnedList) ? saved.pinnedList : []);
   $("#updated").textContent = fmtDate(DATA.updated);
   syncControls(); wire(); render();
 }

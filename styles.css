@@ -53,6 +53,10 @@ legend { font-weight: 700; font-size: 1rem; padding: 0; float: left; }
 .grouphead { display: flex; align-items: center; }
 .grouphead label { flex: 1; display: flex; align-items: center; gap: 10px; padding: 11px 12px; cursor: pointer; font-weight: 600; }
 .grouphead input, .checks.subs input { width: 20px; height: 20px; accent-color: var(--accent); flex-shrink: 0; }
+.pin { background: none; border: 0; color: var(--muted); padding: 0 10px; align-self: stretch; cursor: pointer; display: flex; align-items: center; opacity: .55; }
+.pin:hover { opacity: 1; }
+.pin.on { color: var(--accent); opacity: 1; }
+.group.pinned { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
 .expand { background: none; border: 0; border-left: 1px solid var(--line); color: var(--muted); font-size: .85rem; padding: 0 14px; align-self: stretch; cursor: pointer; display: flex; align-items: center; gap: 6px; }
 .expand .chev { display: inline-block; transition: transform .15s; }
 .expand[aria-expanded="true"] .chev { transform: rotate(90deg); }
