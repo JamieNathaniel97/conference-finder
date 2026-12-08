@@ -66,7 +66,7 @@ function visible() {
     if (state.view === "deadlines" && !["interested", "submitted"].includes(m.status)) return false;
     if (!state.past && (c.end || c.start) < today && state.view !== "mine") return false;
     if (!c.categories.some(k => state.cats.has(k))) return false;
-    if (!state.regions.has(c.region)) return false;
+    if (DATA.regions.includes(c.region) && !state.regions.has(c.region)) return false;  // location TBA always shows
     if (state.view === "all" && !tierOk(c.tier)) return false;
     if (state.from && c.start.slice(0, 7) < state.from) return false;
     if (state.to && c.start.slice(0, 7) > state.to) return false;
@@ -123,7 +123,8 @@ function card(c) {
 
   const badges = el.querySelector(".badges");
   badges.innerHTML = `<span class="badge ${c.tier}" title="Reputation tier">${TIER_LABEL[c.tier]}</span>` +
-    (c.status === "provisional" ? `<span class="badge prov" title="Dates or venue not yet confirmed">Provisional</span>` : "");
+    (c.status === "provisional" ? `<span class="badge prov" title="Dates or venue not yet confirmed">Provisional</span>` : "") +
+    (c.status === "expected" ? `<span class="badge prov" title="Recurring series; next edition not yet announced">Expected</span>` : "");
 
   const bad = avoidMatch(c);
   if (bad || c.tier === "avoid") {
@@ -133,7 +134,8 @@ function card(c) {
   }
 
   el.querySelector(".meta").textContent =
-    `${fmtRange(c.start, c.end)} · ${c.city}, ${c.country} · ${c.format}` + (c.dateNote ? ` (${c.dateNote})` : "");
+    `${c.approx || fmtRange(c.start, c.end)} · ` +
+    (c.city === "TBA" ? "Location TBA" : `${c.city}, ${c.country}`) + ` · ${c.format}` + (c.dateNote ? ` (${c.dateNote})` : "");
   el.querySelector(".themes").textContent = c.themes;
 
   const dl = deadlineOf(c);
