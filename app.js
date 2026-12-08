@@ -238,8 +238,6 @@ function card(c) {
       const s = entry(c.id).stages || {};
       const on = STAGES.slice(0, 4).filter(([k]) => s[k]);
       ribbons.innerHTML = on.map(([k, label]) => `<div class="ribbon" data-s="${k}" title="${label}"></div>`).join("");
-      if (on.length) { el.dataset.ribbons = on.length; el.style.setProperty("--nrib", on.length); }
-      else { delete el.dataset.ribbons; el.style.removeProperty("--nrib"); }
       stamp.hidden = !s.attended;
     };
     for (const [key, label] of STAGES) {

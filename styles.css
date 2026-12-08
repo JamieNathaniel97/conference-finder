@@ -90,7 +90,8 @@ select, input[type=month] { font: inherit; padding: 6px 8px; border-radius: 6px;
 .ribbon[data-s="accepted"] { --rc: var(--st-accepted); }
 .ribbon[data-s="registered"] { --rc: var(--st-registered); }
 .ribbon[data-s="travel"] { --rc: var(--st-travel); }
-.card[data-ribbons] .head { padding-right: calc(var(--nrib) * 20px); }
+/* Always reserve room for all four ribbons on My list cards, so ticking never re-flows the text. */
+.card:has(.progress:not([hidden])) .head { padding-right: 80px; }
 .stamp { position: absolute; left: 0; right: 128px; top: 38%; display: flex; justify-content: center; pointer-events: none; z-index: 2; }
 .card:not(:has(.progress:not([hidden]))) .stamp { right: 0; }
 .stamp span { transform: rotate(-14deg); color: var(--st-attended); border: 4px double var(--st-attended); border-radius: 10px; padding: 6px 16px; font: 900 clamp(1.3rem, 5.6vw, 2.6rem)/1 "Arial Black", Impact, system-ui, sans-serif; letter-spacing: .12em; opacity: .82; background: color-mix(in srgb, var(--card) 55%, transparent); mix-blend-mode: multiply; text-transform: uppercase; }
