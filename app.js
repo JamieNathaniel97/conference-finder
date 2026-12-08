@@ -447,11 +447,17 @@ async function start() {
     return;
   }
   // Topics come in groups (Ocean, Computer science…); flatten them for tag labels and filtering.
+  // Show topic groups, and the subtopics inside each, in alphabetical order.
+  const abc = (x, y) => x.localeCompare(y, undefined, { sensitivity: "base" });
+  DATA.groups.sort((g, h) => abc(g.name, h.name));
+  for (const g of DATA.groups) {
+    g.categories = Object.fromEntries(Object.entries(g.categories).sort((x, y) => abc(x[1], y[1])));
+  }
   DATA.categories = Object.assign({}, ...DATA.groups.map(g => g.categories));
   const saved = load(PREF_KEY, {});
   state.cats = new Set(Array.isArray(saved.catsList) ? saved.catsList : Object.keys(DATA.categories));
   // Topics added since your last visit start ticked, so new groups aren't silently hidden.
-  const known = new Set(Array.isArray(saved.knownCats) ? saved.knownCats : Object.keys(DATA.groups[0].categories));
+  const known = new Set(Array.isArray(saved.knownCats) ? saved.knownCats : Object.keys((DATA.groups.find(g => g.id === "ocean") || DATA.groups[0]).categories));
   Object.keys(DATA.categories).forEach(k => { if (!known.has(k)) state.cats.add(k); });
   state.regions = new Set(Array.isArray(saved.regionsList) ? saved.regionsList : DATA.regions);
   state.tiers = new Set(Array.isArray(saved.tiersList) ? saved.tiersList : DEFAULT_TIERS);
