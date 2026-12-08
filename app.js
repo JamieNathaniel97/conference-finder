@@ -233,7 +233,8 @@ function card(c) {
     const stamp = document.createElement("div");
     stamp.className = "stamp";
     stamp.innerHTML = "<span>Attended</span>";
-    el.append(ribbons, stamp);
+    aside.prepend(ribbons);
+    el.append(stamp);
     const paint = () => {
       const s = entry(c.id).stages || {};
       const on = STAGES.slice(0, 4).filter(([k]) => s[k]);
