@@ -22,9 +22,9 @@ body { margin: 0; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, 
 .tabs button { flex: 1; background: none; border: 0; color: #cfe3ee; font: inherit; padding: 9px 0; border-bottom: 3px solid transparent; cursor: pointer; }
 .tabs button.on { color: #fff; border-bottom-color: #7fd0f5; font-weight: 600; }
 
-.searchrow { display: flex; gap: 8px; }
-.searchrow #q { flex: 1; min-width: 0; }
-.filterBtn { display: flex; align-items: center; gap: 6px; border: 0; border-radius: 8px; padding: 0 14px; font: inherit; font-weight: 600; background: #7fd0f5; color: #06202d; cursor: pointer; white-space: nowrap; }
+.titlerow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.titlerow h1 { margin: 0; }
+.filterBtn { display: flex; align-items: center; gap: 6px; border: 0; border-radius: 8px; padding: 9px 16px; font: inherit; font-weight: 600; background: #7fd0f5; color: #06202d; cursor: pointer; white-space: nowrap; }
 .filterBtn #filterCount:not(:empty) { background: #06202d; color: #fff; border-radius: 999px; font-size: .75rem; padding: 1px 7px; }
 #summary { margin: 14px 0 10px; }
 
@@ -45,6 +45,16 @@ legend { font-weight: 700; font-size: 1rem; padding: 0; float: left; }
 .checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 2px 16px; padding-top: 8px; }
 .checks label, label.check { display: flex; align-items: center; gap: 10px; padding: 8px 0; cursor: pointer; }
 .checks input, label.check input { width: 20px; height: 20px; accent-color: var(--accent); flex-shrink: 0; }
+.groups { clear: both; padding-top: 6px; }
+.group { border: 1px solid var(--line); border-radius: 8px; margin-top: 8px; background: var(--card); }
+.grouphead { display: flex; align-items: center; }
+.grouphead label { flex: 1; display: flex; align-items: center; gap: 10px; padding: 11px 12px; cursor: pointer; font-weight: 600; }
+.grouphead input, .checks.subs input { width: 20px; height: 20px; accent-color: var(--accent); flex-shrink: 0; }
+.expand { background: none; border: 0; border-left: 1px solid var(--line); color: var(--muted); font-size: .85rem; padding: 0 14px; align-self: stretch; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+.expand .chev { display: inline-block; transition: transform .15s; }
+.expand[aria-expanded="true"] .chev { transform: rotate(90deg); }
+.checks.subs { padding: 0 12px 8px 42px; border-top: 1px solid var(--line); }
+.checks label.all { font-weight: 600; grid-column: 1 / -1; border-bottom: 1px solid var(--line); }
 .checks .count { margin-left: auto; color: var(--muted); font-size: .85rem; }
 .checks .sub { display: block; color: var(--muted); font-size: .82rem; }
 fieldset > .row { display: flex; flex-wrap: wrap; gap: 12px 16px; padding-top: 8px; }

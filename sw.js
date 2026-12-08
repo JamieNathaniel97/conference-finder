@@ -1,5 +1,5 @@
 // Keeps the app working offline. Bump CACHE when releasing a new version of the app files.
-const CACHE = "conf-finder-v4";
+const CACHE = "conf-finder-v5";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "data/conferences.json",
   "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 

@@ -14,14 +14,14 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <h1>Conference Finder</h1>
-    <div class="searchrow">
-      <input id="q" type="search" placeholder="Search names, themes, cities…" aria-label="Search">
+    <div class="titlerow">
+      <h1>Conference Finder</h1>
       <button id="openFilters" class="filterBtn" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/></svg>
         Filters <span id="filterCount"></span>
       </button>
     </div>
+    <input id="q" type="search" placeholder="Search names, themes, cities…" aria-label="Search">
     <nav class="tabs" role="tablist">
       <button data-view="all" class="on">All</button>
       <button data-view="mine">My list</button>
@@ -58,11 +58,10 @@
     <fieldset>
       <legend>Topic</legend>
       <div class="bulk"><button class="link" data-bulk="cats" data-on="1">Select all</button> · <button class="link" data-bulk="cats" data-on="0">Clear</button></div>
-      <div id="cats" class="checks"></div>
+      <div id="cats" class="groups"></div>
     </fieldset>
     <fieldset>
       <legend>Region</legend>
-      <div class="bulk"><button class="link" data-bulk="regions" data-on="1">Select all</button> · <button class="link" data-bulk="regions" data-on="0">Clear</button></div>
       <div id="regions" class="checks"></div>
     </fieldset>
     <fieldset>

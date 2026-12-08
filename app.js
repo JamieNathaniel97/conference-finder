@@ -21,6 +21,7 @@ const state = Object.assign({
   view: "all", q: "", cats: null, regions: null, tiers: null, from: "", to: "", sort: "date", past: false
 }, load(PREF_KEY, {}));
 state.q = "";
+state.expanded = new Set();  // which topic groups are open on the filters screen (not saved)
 delete state.tier;  // replaced by the tiers checkboxes
 
 function load(key, fallback) {
@@ -29,9 +30,10 @@ function load(key, fallback) {
 function saveMine() { localStorage.setItem(MINE_KEY, JSON.stringify(mine)); }
 // Sets don't survive JSON, so they are stored as lists.
 function savePrefs() {
-  const { q, cats, regions, tiers, catsList, regionsList, tiersList, ...rest } = state;
+  const { q, cats, regions, tiers, expanded, catsList, regionsList, tiersList, knownCats, ...rest } = state;
   localStorage.setItem(PREF_KEY, JSON.stringify({
-    ...rest, catsList: [...cats], regionsList: [...regions], tiersList: [...tiers]
+    ...rest, catsList: [...cats], regionsList: [...regions], tiersList: [...tiers],
+    knownCats: Object.keys(DATA.categories)
   }));
 }
 function entry(id) { return mine[id] || (mine[id] = {}); }
@@ -152,7 +154,7 @@ function card(c) {
     dlText = fmtDate(dl) + (d >= 0 ? ` (${d} days)` : " (passed)") + (m.deadline ? " · your date" : "");
     soon = d >= 0 && d <= 30;
   }
-  const credibility = [c.society && "society-run", c.indexed && "indexed proceedings"].filter(Boolean).join(", ") || "independent / commercial";
+  const credibility = [c.rank, c.society && "society-run", c.indexed && "indexed proceedings"].filter(Boolean).join(", ") || "independent / commercial";
   el.querySelector(".facts").innerHTML = "";
   const facts = [["Price", c.price], ["Deadline", dlText, soon], ["Organiser", c.organiser], ["Credibility", credibility]];
   for (const [k, v, hot] of facts) {
@@ -214,9 +216,72 @@ function buildChecks(container, items, set, label, sub) {
     container.appendChild(lab);
   }
 }
+// How many upcoming conferences carry any of these topic keys (shown next to each group).
+function countFor(keys) {
+  return DATA.conferences.filter(c => c.tier !== "avoid" && (state.past || (c.end || c.start) >= today) &&
+    c.categories.some(k => keys.includes(k))).length;
+}
+// A checkbox that is ticked when all of `keys` are selected, half-ticked when some are.
+function masterBox(set, keys) {
+  const box = document.createElement("input");
+  box.type = "checkbox";
+  const n = keys.filter(k => set.has(k)).length;
+  box.checked = n === keys.length && n > 0;
+  box.indeterminate = n > 0 && n < keys.length;
+  return box;
+}
+function buildGroups() {
+  const box = $("#cats");
+  box.innerHTML = "";
+  for (const g of DATA.groups) {
+    const keys = Object.keys(g.categories);
+    const wrap = document.createElement("div");
+    wrap.className = "group";
+    const head = document.createElement("div");
+    head.className = "grouphead";
+    const lab = document.createElement("label");
+    const master = masterBox(state.cats, keys);
+    master.onchange = () => {
+      keys.forEach(k => master.checked ? state.cats.add(k) : state.cats.delete(k));
+      syncControls(); savePrefs(); render();
+    };
+    const name = document.createElement("span");
+    name.textContent = g.name;
+    lab.append(master, name);
+    const open = state.expanded.has(g.id);
+    const exp = document.createElement("button");
+    exp.className = "expand";
+    exp.setAttribute("aria-expanded", open);
+    exp.setAttribute("aria-label", `${open ? "Hide" : "Show"} ${g.name} subtopics`);
+    exp.innerHTML = `<span>${countFor(keys)}</span><span class="chev">▸</span>`;
+    exp.onclick = () => { open ? state.expanded.delete(g.id) : state.expanded.add(g.id); buildGroups(); };
+    head.append(lab, exp);
+    wrap.appendChild(head);
+    if (open) {
+      const subs = document.createElement("div");
+      subs.className = "checks subs";
+      buildChecks(subs, keys, state.cats, k => g.categories[k]);
+      subs.querySelectorAll("input").forEach(i => i.addEventListener("change", buildGroups));
+      wrap.appendChild(subs);
+    }
+    box.appendChild(wrap);
+  }
+}
+function buildRegions() {
+  const box = $("#regions");
+  buildChecks(box, DATA.regions, state.regions, r => r);
+  box.querySelectorAll("input").forEach(i => i.addEventListener("change", buildRegions));
+  const lab = document.createElement("label");
+  lab.className = "all";
+  const master = masterBox(state.regions, DATA.regions);
+  master.onchange = () => { state.regions = new Set(master.checked ? DATA.regions : []); buildRegions(); savePrefs(); render(); };
+  const t = document.createElement("span"); t.textContent = "All regions";
+  lab.append(master, t);
+  box.prepend(lab);
+}
 function syncControls() {
-  buildChecks($("#cats"), Object.keys(DATA.categories), state.cats, k => DATA.categories[k]);
-  buildChecks($("#regions"), DATA.regions, state.regions, r => r);
+  buildGroups();
+  buildRegions();
   buildChecks($("#tiers"), Object.keys(TIER_LABEL), state.tiers, t => TIER_LABEL[t], t => TIER_INFO[t]);
   $("#from").value = state.from; $("#to").value = state.to;
   $("#sort").value = state.sort; $("#past").checked = state.past;
@@ -247,10 +312,9 @@ function closeFilters(fromHistory) {
 function wire() {
   $("#q").oninput = e => { state.q = e.target.value; render(); };
   for (const id of ["from", "to", "sort"]) $("#" + id).onchange = e => { state[id] = e.target.value; savePrefs(); render(); };
-  $("#past").onchange = e => { state.past = e.target.checked; savePrefs(); render(); };
+  $("#past").onchange = e => { state.past = e.target.checked; savePrefs(); buildGroups(); render(); };
   document.querySelectorAll("[data-bulk]").forEach(b => b.onclick = () => {
-    const all = b.dataset.bulk === "cats" ? Object.keys(DATA.categories) : DATA.regions;
-    state[b.dataset.bulk] = new Set(b.dataset.on === "1" ? all : []);
+    state.cats = new Set(b.dataset.on === "1" ? Object.keys(DATA.categories) : []);
     syncControls(); savePrefs(); render();
   });
   $("#openFilters").onclick = openFilters;
@@ -295,8 +359,13 @@ async function start() {
     $("#list").innerHTML = `<div class="empty">Couldn't load the conference list. Check your connection and reload.</div>`;
     return;
   }
+  // Topics come in groups (Ocean, Computer science…); flatten them for tag labels and filtering.
+  DATA.categories = Object.assign({}, ...DATA.groups.map(g => g.categories));
   const saved = load(PREF_KEY, {});
   state.cats = new Set(Array.isArray(saved.catsList) ? saved.catsList : Object.keys(DATA.categories));
+  // Topics added since your last visit start ticked, so new groups aren't silently hidden.
+  const known = new Set(Array.isArray(saved.knownCats) ? saved.knownCats : Object.keys(DATA.groups[0].categories));
+  Object.keys(DATA.categories).forEach(k => { if (!known.has(k)) state.cats.add(k); });
   state.regions = new Set(Array.isArray(saved.regionsList) ? saved.regionsList : DATA.regions);
   state.tiers = new Set(Array.isArray(saved.tiersList) ? saved.tiersList : DEFAULT_TIERS);
   $("#updated").textContent = fmtDate(DATA.updated);
