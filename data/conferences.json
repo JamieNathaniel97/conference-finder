@@ -78,6 +78,63 @@
       }
     },
     {
+      "id": "space",
+      "name": "Space & astronomy",
+      "categories": {
+        "astronomy": "Astronomy & astrophysics",
+        "spaceeng": "Space science & exploration"
+      }
+    },
+    {
+      "id": "health",
+      "name": "Medicine & health",
+      "categories": {
+        "oncology": "Oncology & cancer",
+        "pubhealth": "Public & global health"
+      }
+    },
+    {
+      "id": "psych",
+      "name": "Psychology & neuroscience",
+      "categories": {
+        "psychology": "Psychology",
+        "neuroscience": "Neuroscience"
+      }
+    },
+    {
+      "id": "social",
+      "name": "Social sciences",
+      "categories": {
+        "sociology": "Sociology",
+        "polisci": "Political science & international relations",
+        "geography": "Human & physical geography"
+      }
+    },
+    {
+      "id": "hum",
+      "name": "Humanities",
+      "categories": {
+        "history": "History",
+        "linguistics": "Linguistics",
+        "literature": "Languages & literature"
+      }
+    },
+    {
+      "id": "edu",
+      "name": "Education",
+      "categories": {
+        "edresearch": "Education research"
+      }
+    },
+    {
+      "id": "law",
+      "name": "Law",
+      "categories": {
+        "intlaw": "International law",
+        "sociolegal": "Law & society"
+      }
+    },
+    {
       "id": "policy",
       "name": "Environment & policy",
       "categories": {
@@ -92,7 +149,16 @@
       "name": "Engineering",
       "categories": {
         "coasteng": "Coastal engineering",
-        "offshore": "Offshore & ocean engineering"
+        "offshore": "Offshore & ocean engineering",
+        "aerospace": "Aerospace",
+        "robotics": "Robotics"
+      }
+    },
+    {
+      "id": "agri",
+      "name": "Agriculture & food",
+      "categories": {
+        "food": "Food science & technology"
       }
     },
     {
@@ -109,11 +175,12 @@
     },
     {
       "id": "finance",
-      "name": "Finance & economics",
+      "name": "Business, finance & economics",
       "categories": {
         "academic": "Academic finance",
         "econ": "Economics",
-        "fintech": "Fintech & payments"
+        "fintech": "Fintech & payments",
+        "management": "Management & organisations"
       }
     }
   ],
@@ -1998,6 +2065,526 @@
       "tier": "flagship",
       "society": true,
       "status": "expected"
+    },
+    {
+      "format": "In person",
+      "deadline": "2027-01-26",
+      "deadlineNote": "Abstracts due 26 Jan 2027",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "asco27",
+      "name": "ASCO Annual Meeting 2027",
+      "start": "2027-06-04",
+      "end": "2027-06-08",
+      "city": "Chicago",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "oncology"
+      ],
+      "themes": "The world's largest clinical oncology meeting (McCormick Place), where major cancer trials are presented.",
+      "organiser": "American Society of Clinical Oncology",
+      "url": "https://www.asco.org/annual-meeting/program",
+      "tier": "flagship"
+    },
+    {
+      "format": "Hybrid",
+      "deadline": null,
+      "deadlineNote": "Not an abstract meeting",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "whs27",
+      "name": "World Health Summit 2027",
+      "start": "2027-10-10",
+      "end": "2027-10-12",
+      "city": "Berlin",
+      "country": "Germany",
+      "region": "Europe",
+      "categories": [
+        "pubhealth",
+        "envpol"
+      ],
+      "themes": "Global health policy summit bringing together science, politics, industry and civil society.",
+      "organiser": "World Health Summit",
+      "url": "https://www.worldhealthsummit.org/events/annual-whs",
+      "tier": "solid"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Not an abstract meeting",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "whsrm27",
+      "name": "World Health Summit Regional Meeting 2027",
+      "start": "2027-05-07",
+      "end": "2027-05-09",
+      "city": "Hong Kong",
+      "country": "China",
+      "region": "Asia",
+      "categories": [
+        "pubhealth"
+      ],
+      "themes": "Regional edition of the World Health Summit, themed 'Health Across Borders', hosted by HKUMed.",
+      "organiser": "World Health Summit / HKUMed",
+      "url": "https://www.med.hku.hk/en/news/press/20261013-hkumed-takes-the-baton-for-world-health-summit-regional-meeting-2027",
+      "tier": "niche"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Session proposals due 27 Jan 2027; abstracts later",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "sfn27",
+      "name": "Neuroscience 2027 (Society for Neuroscience)",
+      "start": "2027-10-23",
+      "end": "2027-10-27",
+      "city": "Chicago",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "neuroscience"
+      ],
+      "themes": "The largest neuroscience meeting in the world (~25,000 people).",
+      "organiser": "Society for Neuroscience",
+      "url": "https://www.sfn.org/meetings/neuroscience-2027/call-for-proposals",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Proposals usually due in January",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "apaconv27",
+      "name": "APA Convention 2027 (American Psychological Association)",
+      "start": "2027-08-12",
+      "end": "2027-08-14",
+      "city": "San Francisco",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "psychology"
+      ],
+      "themes": "The main US psychology convention, covering all areas of research and practice.",
+      "organiser": "American Psychological Association",
+      "url": "https://apadiv1.org/news-events/convention/",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Submissions usually close in January",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "aps27",
+      "name": "APS 2027 Annual Convention (Association for Psychological Science)",
+      "start": "2027-05-27",
+      "end": "2027-05-30",
+      "city": "Seattle",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "psychology",
+        "neuroscience"
+      ],
+      "themes": "Research-focused psychological science convention.",
+      "organiser": "Association for Psychological Science",
+      "url": "https://www.psychologicalscience.org/conventions/2026-aps-annual-convention",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "TBA",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "ecp27",
+      "name": "20th European Congress of Psychology",
+      "start": "2027-09-07",
+      "end": "2027-09-10",
+      "city": "Belgrade",
+      "country": "Serbia",
+      "region": "Europe",
+      "categories": [
+        "psychology"
+      ],
+      "themes": "Europe's main psychology congress, every two years.",
+      "organiser": "EFPA / Serbian Psychological Society",
+      "url": "https://www.efpa.eu/european-congress-of-psychology/",
+      "tier": "solid"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Submissions usually close in late January",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "asa27soc",
+      "name": "ASA 2027 Annual Meeting (American Sociological Association)",
+      "start": "2027-08-06",
+      "end": "2027-08-10",
+      "city": "Chicago",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "sociology"
+      ],
+      "themes": "122nd annual meeting, the largest sociology conference.",
+      "organiser": "American Sociological Association",
+      "url": "https://www.asanet.org/annual-meeting/2027-annual-meeting-overview/",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Proposals usually due in January",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "apsa27",
+      "name": "APSA 2027 Annual Meeting (American Political Science Association)",
+      "start": "2027-09-02",
+      "end": "2027-09-05",
+      "city": "Washington, D.C.",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "polisci"
+      ],
+      "themes": "The largest political science meeting.",
+      "organiser": "American Political Science Association",
+      "url": "https://apsanet.org/events/upcoming-apsa-conferences/",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Abstracts usually close in autumn",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "aag27",
+      "name": "AAG 2027 Annual Meeting (American Association of Geographers)",
+      "start": "2027-02-08",
+      "end": "2027-02-12",
+      "city": "New York",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "geography",
+        "envpol",
+        "sustain"
+      ],
+      "themes": "The largest geography meeting, covering human, physical and environmental geography and GIS.",
+      "organiser": "American Association of Geographers",
+      "url": "https://www.aag.org/events/aag2027/",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Session proposals closed",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "mla27",
+      "name": "MLA 2027 Convention (Modern Language Association)",
+      "start": "2027-01-07",
+      "end": "2027-01-10",
+      "city": "Los Angeles",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "literature",
+        "linguistics"
+      ],
+      "themes": "The main meeting for languages and literature scholars.",
+      "organiser": "Modern Language Association",
+      "url": "https://www.mla.org/Events/2027-MLA-Convention/Information-for-Attendees",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Proposals closed",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "aha27",
+      "name": "AHA 2027 Annual Meeting (American Historical Association)",
+      "start": "2027-01-07",
+      "end": "2027-01-10",
+      "city": "New Orleans",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "history"
+      ],
+      "themes": "The 140th meeting of the largest historians' association.",
+      "organiser": "American Historical Association",
+      "url": "https://www.historians.org/event/2027-aha-annual-meeting/",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Abstracts closed",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "lsa27",
+      "name": "LSA 2027 Annual Meeting (Linguistic Society of America)",
+      "start": "2027-01-06",
+      "end": "2027-01-09",
+      "city": "San Francisco",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "linguistics"
+      ],
+      "themes": "The main North American linguistics meeting (Wednesday–Saturday this year).",
+      "organiser": "Linguistic Society of America",
+      "url": "https://www.lsadc.org/lsa-annual-meeting",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Submissions usually due in January",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "aom27",
+      "name": "AOM 2027 (Academy of Management Annual Meeting)",
+      "start": "2027-07-30",
+      "end": "2027-08-03",
+      "city": "Vienna",
+      "country": "Austria",
+      "region": "Europe",
+      "categories": [
+        "management"
+      ],
+      "themes": "The largest management research meeting. 87th edition, its first in Europe for years (Austria Center Vienna).",
+      "organiser": "Academy of Management",
+      "url": "https://www.aom.org/events/annual-meeting/",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Submissions closed (July 2026)",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "aera27",
+      "name": "AERA 2027 Annual Meeting (American Educational Research Association)",
+      "start": "2027-04-14",
+      "end": "2027-04-18",
+      "city": "Toronto",
+      "country": "Canada",
+      "region": "North America",
+      "categories": [
+        "edresearch"
+      ],
+      "themes": "The largest education research meeting.",
+      "organiser": "American Educational Research Association",
+      "url": "https://www.aera.net/Events-Meetings/AERA-2027-Annual-Meeting/FAQ-and-Key-Dates",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "TBA",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "asil27",
+      "name": "ASIL 2027 Annual Meeting (American Society of International Law)",
+      "start": "2027-04-14",
+      "end": "2027-04-16",
+      "city": "Washington, D.C.",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "intlaw",
+        "envpol"
+      ],
+      "themes": "121st meeting: 'International Law for the United States and the World'. Includes law of the sea and environmental law panels.",
+      "organiser": "American Society of International Law",
+      "url": "https://asil.org/event/a7f592ce/",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "TBA",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "lawsoc27",
+      "name": "Law and Society Association Global Meeting 2027",
+      "start": "2027-06-22",
+      "end": "2027-06-25",
+      "dateNote": "Virtual day on 26 June",
+      "city": "Hong Kong",
+      "country": "China",
+      "region": "Asia",
+      "categories": [
+        "sociolegal"
+      ],
+      "themes": "The 8th Global Meeting on law and society, at the University of Hong Kong.",
+      "organiser": "Law and Society Association",
+      "url": "https://lawandsociety.org/",
+      "tier": "solid"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Abstracts closed",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "aas249",
+      "name": "AAS 249 (American Astronomical Society winter meeting)",
+      "start": "2027-01-10",
+      "end": "2027-01-14",
+      "city": "Salt Lake City",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "astronomy"
+      ],
+      "themes": "The main US astronomy meeting, held jointly with the Historical Astronomy Division.",
+      "organiser": "American Astronomical Society",
+      "url": "https://aas.org/meetings/future-aas-meetings",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Abstracts usually close in February",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "eas27",
+      "name": "EAS 2027 (European Astronomical Society Annual Meeting)",
+      "start": "2027-06-21",
+      "end": "2027-06-25",
+      "city": "Vienna",
+      "country": "Austria",
+      "region": "Europe",
+      "categories": [
+        "astronomy"
+      ],
+      "themes": "Europe's largest astronomy meeting (Austria Center Vienna).",
+      "organiser": "European Astronomical Society",
+      "url": "https://eas.unige.ch/EAS_meeting/",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Abstracts usually close in late February",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "iac27",
+      "name": "IAC 2027 (78th International Astronautical Congress)",
+      "start": "2027-09-27",
+      "end": "2027-10-01",
+      "city": "Poznań",
+      "country": "Poland",
+      "region": "Europe",
+      "categories": [
+        "spaceeng",
+        "eo",
+        "aerospace"
+      ],
+      "themes": "The world's main space congress: space science, exploration, Earth observation and the space industry.",
+      "organiser": "International Astronautical Federation",
+      "url": "https://iac2027.com/",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Abstracts closed",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "scitech27",
+      "name": "AIAA SciTech Forum 2027",
+      "start": "2027-01-11",
+      "end": "2027-01-15",
+      "city": "Orlando",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "aerospace",
+        "fluids"
+      ],
+      "themes": "The largest aerospace research meeting: aerodynamics, CFD, propulsion and autonomy. Theme 'Resilience in a Changing World'.",
+      "organiser": "American Institute of Aeronautics and Astronautics",
+      "url": "https://scitech.aiaa.org/about/future-scitech-dates/",
+      "tier": "flagship"
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "Papers usually due in September",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "icra27",
+      "name": "ICRA 2027 (IEEE International Conference on Robotics and Automation)",
+      "start": "2027-05-24",
+      "end": "2027-05-28",
+      "city": "Seoul",
+      "country": "South Korea",
+      "region": "Asia",
+      "categories": [
+        "robotics",
+        "ml"
+      ],
+      "themes": "The flagship robotics conference (COEX). Includes marine and field robotics.",
+      "organiser": "IEEE Robotics and Automation Society",
+      "url": "https://www.ieee-ras.org/conferences-workshops/fully-sponsored/icra",
+      "tier": "flagship",
+      "rank": "CORE A*",
+      "indexed": true
+    },
+    {
+      "format": "In person",
+      "deadline": null,
+      "deadlineNote": "TBA",
+      "price": "TBA",
+      "society": true,
+      "status": "confirmed",
+      "id": "iftfirst27",
+      "name": "IFT FIRST 2027",
+      "start": "2027-07-11",
+      "end": "2027-07-14",
+      "city": "Chicago",
+      "country": "USA",
+      "region": "North America",
+      "categories": [
+        "food",
+        "aquaculture"
+      ],
+      "themes": "The Institute of Food Technologists' annual science meeting and the largest food innovation expo.",
+      "organiser": "Institute of Food Technologists",
+      "url": "https://www.ift.org/",
+      "tier": "solid"
     },
     {
       "id": "omics-ocean27",

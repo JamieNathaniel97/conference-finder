@@ -26,7 +26,10 @@ body { margin: 0; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, 
 .titlerow h1 { margin: 0; }
 .filterBtn { display: flex; align-items: center; gap: 6px; border: 0; border-radius: 8px; padding: 9px 16px; font: inherit; font-weight: 600; background: #7fd0f5; color: #06202d; cursor: pointer; white-space: nowrap; }
 .filterBtn #filterCount:not(:empty) { background: #06202d; color: #fff; border-radius: 999px; font-size: .75rem; padding: 1px 7px; }
-#summary { margin: 14px 0 10px; }
+.listbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0 10px; }
+#summary { margin: 0; }
+.sortby { display: flex; align-items: center; gap: 6px; font-size: .88rem; color: var(--muted); }
+.sortby select:disabled { opacity: .5; }
 
 /* filters screen */
 body.noscroll { overflow: hidden; }

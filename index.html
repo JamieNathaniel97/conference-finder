@@ -31,7 +31,18 @@
 </header>
 
 <main class="wrap">
-  <p id="summary" class="muted"></p>
+  <div class="listbar">
+    <p id="summary" class="muted"></p>
+    <label class="sortby">Sort by
+      <select id="sort">
+        <option value="date">Date</option>
+        <option value="deadline">Deadline</option>
+        <option value="name">Name</option>
+        <option value="tier">Reputation</option>
+        <option value="rating">My rating</option>
+      </select>
+    </label>
+  </div>
   <div id="list"></div>
 
   <footer class="foot">
@@ -75,14 +86,6 @@
         <label>To <input type="month" id="to"></label>
       </div>
       <label class="check"><input type="checkbox" id="past"> Include past conferences</label>
-    </fieldset>
-    <fieldset>
-      <legend>Sort by</legend>
-      <select id="sort">
-        <option value="date">Date</option>
-        <option value="name">Name</option>
-        <option value="rating">My rating</option>
-      </select>
     </fieldset>
   </div>
   <div class="panelFoot">

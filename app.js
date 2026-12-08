@@ -84,6 +84,11 @@ function visible() {
 
   if (state.view === "deadlines") {
     list.sort((a, b) => (deadlineOf(a) || "9999").localeCompare(deadlineOf(b) || "9999") || a.start.localeCompare(b.start));
+  } else if (state.sort === "deadline") {
+    list.sort((a, b) => (deadlineOf(a) || "9999").localeCompare(deadlineOf(b) || "9999") || a.start.localeCompare(b.start));
+  } else if (state.sort === "tier") {
+    const rank = { flagship: 0, solid: 1, niche: 2, avoid: 3 };
+    list.sort((a, b) => rank[a.tier] - rank[b.tier] || a.start.localeCompare(b.start));
   } else if (state.sort === "name") {
     list.sort((a, b) => a.name.localeCompare(b.name));
   } else if (state.sort === "rating") {
@@ -296,12 +301,15 @@ function syncControls() {
   $("#from").value = state.from; $("#to").value = state.to;
   $("#sort").value = state.sort; $("#past").checked = state.past;
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.view === state.view));
+  // The Deadlines tab is always ordered by deadline.
+  $("#sort").disabled = state.view === "deadlines";
+  $("#sort").title = state.view === "deadlines" ? "The Deadlines tab is always sorted by deadline" : "";
 }
 function resetFilters() {
   state.cats = new Set(Object.keys(DATA.categories));
   state.regions = new Set(DATA.regions);
   state.tiers = new Set(DEFAULT_TIERS);
-  state.from = state.to = ""; state.past = false; state.sort = "date";
+  state.from = state.to = ""; state.past = false;
   syncControls(); savePrefs(); render();
 }
 
