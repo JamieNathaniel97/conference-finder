@@ -227,10 +227,20 @@ function card(c) {
   if (state.view !== "all" && m.onList) {
     const aside = el.querySelector(".progress");
     aside.hidden = false;
+    // Ribbons on the card for the first four stages; a big stamp for Attended.
+    const ribbons = document.createElement("div");
+    ribbons.className = "ribbons";
+    const stamp = document.createElement("div");
+    stamp.className = "stamp";
+    stamp.innerHTML = "<span>Attended</span>";
+    el.append(ribbons, stamp);
     const paint = () => {
       const s = entry(c.id).stages || {};
-      const top = [...STAGES].reverse().find(([k]) => s[k]);
-      if (top) el.dataset.stage = top[0]; else delete el.dataset.stage;
+      const on = STAGES.slice(0, 4).filter(([k]) => s[k]);
+      ribbons.innerHTML = on.map(([k, label]) => `<div class="ribbon" data-s="${k}" title="${label}"></div>`).join("");
+      if (on.length) { el.dataset.ribbons = on.length; el.style.setProperty("--nrib", on.length); }
+      else { delete el.dataset.ribbons; el.style.removeProperty("--nrib"); }
+      stamp.hidden = !s.attended;
     };
     for (const [key, label] of STAGES) {
       const lab = document.createElement("label");
