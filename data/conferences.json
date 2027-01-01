@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2027-01-01",
   "groups": [
     {
       "id": "ocean",
@@ -1180,11 +1180,11 @@
     },
     {
       "format": "In person",
-      "deadline": null,
-      "deadlineNote": "Paper deadline usually late January",
+      "deadline": "2027-01-14",
+      "deadlineNote": "Abstract 14 Jan 2027 (AoE); full paper about 22 Jan (check the official Dates page)",
       "price": "TBA",
       "society": true,
-      "status": "provisional",
+      "status": "confirmed",
       "id": "icml27",
       "name": "ICML 2027 (International Conference on Machine Learning)",
       "start": "2027-07-31",
